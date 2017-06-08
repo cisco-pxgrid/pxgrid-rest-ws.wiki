@@ -7,13 +7,13 @@ Cisco ISE provides services via REST and WebSocket with pxGrid support:
 - HTTP status code 204 signifies item not found
 
 The followings are reference guides for each service:
-- [Session Directory](service-session)
-- [System Health](service-system-health)
-- [Radius Failure](service-radius-failure)
-- [TrustSec](service-trustsec)
-- [TrustSec SXP](service-sxp)
-- [TrustSec configuration](service-config-trustsec)
-- [Profiler configuration](service-config-profiler)
+- [Session Directory](Session-Directory)
+- [System Health](System-Health)
+- [Radius Failure](Radius-Failure)
+- [TrustSec](TrustSec)
+- [TrustSec SXP](TrustSec-SXP)
+- [TrustSec configuration](Trustsec-configuration)
+- [Profiler configuration](Profiler-configuration)
 
 ---
 
