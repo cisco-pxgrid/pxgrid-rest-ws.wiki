@@ -1,0 +1,64 @@
+# Cisco ISE services with pxGrid support
+
+Cisco ISE provides services via REST and WebSocket with pxGrid support.
+
+##### REST APIs
+
+For consistency, all REST APIs use POST method. For JSON requests, even when there is no attributes,
+an empty JSON structure must be used. HTTP status code 204 signifies item not found.
+
+##### WebSocket
+
+The purpose of using WebSocket is to compliment REST with a push mechanism.
+The WebSocket connection of Cisco ISE implements a Pubsub messaging system,
+where [STOMP](https://stomp.github.io/) is being used as the messaging protocol.
+
+
+### Examples
+
+##### Session Directory getSessionByIpAddress
+
+This example to demostrate how to use getSessionByIpAddress from Session Directory service.
+Refer to [pxGrid consumer guide](pxgrid-consumer) for information regarding `ServiceLookup` and `AccessSecret` APIs.
+
+```
+Request URL: [restBaseUrl]/getSessionByIpAddress
+Request Method: POST
+Content-Type: application/json
+Accept: application/json
+Authorization: Basic [nodeName]:[secret]
+```
+
+| Label | Description |
+| ----- | ----------- |
+| `[restBaseUrl]` | Obtain by `ServiceLookup` of `com.cisco.ise.session` |
+| `[nodeName]` | pxGrid node name |
+| `[secret]` | Obtain via `AccessSecret` |
+
+
+##### Session Directory subscription to session topic
+```
+WS URL: [wsUrl]
+Authorization: Basic [nodeName]:[secret]
+STOMP: SUBSCRIBE [sessionTopic]
+```
+
+| Label | Description |
+| ----- | ----------- |
+| `[wsPubsubService]` and `[sessionTopic]` | Obtain by `ServiceLookup` of `com.cisco.ise.session` |
+| `[wsUrl]` | Obtain by `ServiceLookup` of `[wsPubsubService]` |
+| `[nodeName]` | pxGrid node name |
+| `[secret]` | Obtain via `AccessSecret` |
+
+---
+
+### Service reference guides
+
+The followings are detailed reference guides for each service:
+- [Session Directory](Session-Directory)
+- [System Health](System-Health)
+- [Radius Failure](Radius-Failure)
+- [TrustSec](TrustSec)
+- [TrustSec SXP](TrustSec-SXP)
+- [TrustSec configuration](Trustsec-configuration)
+- [Profiler configuration](Profiler-configuration)

@@ -8,12 +8,13 @@ This guide discuss REST APIs use by consumer nodes.
 
 The REST APIs are all POST methods using JSON. 'Content-Type' and 'Accept' are 'application/json'
 
+Steps required before accessing pxGrid supported services:
 
-| Name | Description |
-| ---- | ----------- |
-| AccountActivation | Activate once at consumer startup |
-| ServiceLookup | Get properties like URLs, topic... etc |
-| AccessSecret | Get unique secret between 2 nodes |
+| | Name | Description |
+| --- | ---- | ----------- |
+| 1 | AccountActivation | Activate once at consumer startup |
+| 2 | ServiceLookup | Get properties like URLs, topic... etc |
+| 3 | AccessSecret | Get unique secret between 2 nodes |
 
 ---
 
@@ -24,7 +25,7 @@ https://<pxgrid-hostname>:8910/pxgrid/control/AccountActivate
 
 Consumer must activate the account before proceeding to other APIs.
 The 'accountState' in the response can be PENDING, DISABLED or ENABLED.
-ISE UI will show the new account in PENDING state for administrator to approve.
+ISE UI will display the new account in PENDING state for administrator to approve.
 
 For PENDING state, the recommended wait time between AccountActivate calls is at least 60 seconds.
 For DISABLED state, the recommended wait time between AccountActivate calls is at least 5 minutes.

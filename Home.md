@@ -1,55 +1,8 @@
-# Cisco ISE services with pxGrid support
+# pxGrid
 
-Cisco ISE provides services via REST and WebSocket with pxGrid support:
-- The REST APIs use POST method with JSON request and response.
-- WebSocket is used as a Pubsub messaging system, where [STOMP](https://stomp.github.io/) is being used as the messaging protocol.
-- "Datetime" fields are ISO 8601 format
-- HTTP status code 204 signifies item not found
+pxGrid is a protocol framework that defines the control mechanisms to facilitate machine-to-machine communications.
 
-The followings are reference guides for each service:
-- [Session Directory](Session-Directory)
-- [System Health](System-Health)
-- [Radius Failure](Radius-Failure)
-- [TrustSec](TrustSec)
-- [TrustSec SXP](TrustSec-SXP)
-- [TrustSec configuration](Trustsec-configuration)
-- [Profiler configuration](Profiler-configuration)
+This documentation divides into 2 main sections:
+1. [pxGrid consumer guide](pxgrid-consumer)
+2. [Cisco ISE services](Cisco-ISE-services)
 
----
-
-### Using REST and WS 
-
-The followings are examples to demostrate how to use pxGrid to configure REST and WS, which applies to all services.
-
-Refer to [pxGrid consumer guide](pxgrid-consumer) for information regarding `ServiceLookup` and `AccessSecret` APIs.
-
-##### Session Directory getSessionByIpAddress
-```
-Request URL: [restBaseUrl]/getSessionByIpAddress
-Request Method: POST
-Content-Type: application/json
-Accept: application/json
-Authorization: Basic [nodeName]:[secret]
-```
-
-| Label | Description |
-| ----- | ----------- |
-| `[restBaseUrl]` | Obtain by `ServiceLookup` of `com.cisco.ise.session` |
-| `[nodeName]` | pxGrid node name |
-| `[secret]` | Obtain via `AccessSecret` |
-
----
-
-##### Session Directory subscription to session topic
-```
-WS URL: [wsUrl]
-Authorization: Basic [nodeName]:[secret]
-STOMP: SUBSCRIBE [sessionTopic]
-```
-
-| Label | Description |
-| ----- | ----------- |
-| `[wsPubsubService]` and `[sessionTopic]` | Obtain by `ServiceLookup` of `com.cisco.ise.session` |
-| `[wsUrl]` | Obtain by `ServiceLookup` of `[wsPubsubService]` |
-| `[nodeName]` | pxGrid node name |
-| `[secret]` | Obtain via `AccessSecret` |

@@ -1,4 +1,5 @@
 # Service: com.cisco.ise.session
+
 This service provides access to ISE Session Directory.
 There are 2 objects that can be accessed:
   - Session
@@ -6,18 +7,32 @@ There are 2 objects that can be accessed:
 
 UserGroup is being separated out from Session object because of its size and static nature. 
 
+### Multiple nodes. Use one.
+`ServiceLookup` may return more than one nodes providing this service. Each node is a replica of each other. In other words, connecting to one of these nodes is sufficient.
+
+Go through the list of nodes until one succeed. If none of them work, sleep for retry. Redo `ServiceLookup` before retry as there maybe service updates.
+
+
 # Service properties
 | Name          | Description   | Example       |
 | ------------- | ------------- | ------------- | 
-| restBaseUrl | | https://ise-host1:8910/pxgrid/ise/session |
-| wsPubsubService | | com.cisco.ise.pubsub |
-| sessionTopic | | /topic/com.cisco.ise.session |
-| userGroupTopic | | /topic/com.cisco.ise.session.group |
+| restBaseUrl | The base URL for REST APIs | https://[ise-host1]:8910/pxgrid/ise/session |
+| wsPubsubService | The WebSocket Pubsub service name | com.cisco.ise.pubsub |
+| sessionTopic | Topic for session events | /topic/com.cisco.ise.session |
+| userGroupTopic | Topic for user group events | /topic/com.cisco.ise.session.group |
 
 ---
 
 # REST APIs
+
 ### POST [restBaseUrl]/getSessions
+
+The is used to get all sessions. A `startTimestamp` can be optionally used in the request to get sessions newer than the timestamp.
+
+The `startTimestamp` can be used in conjuction with sessionTopic subscription. In case of connection lost to the Pubsub service, one can use the timestamp from the last event to recovery the missed events.
+
+If no session is found, `sessions` will have an empty array.
+
 ##### Request
     {
       "startTimestamp": ISO8601 Datetime (optional)
@@ -33,6 +48,9 @@ UserGroup is being separated out from Session object because of its size and sta
 ---
 
 ### POST [restBaseUrl]/getSessionByIpAddress
+
+This query returns a session object if found. If not, HTTP status "204 No content" will be returned.
+
 ##### Request
     {
       "ipAddress": string (required)
@@ -45,6 +63,9 @@ UserGroup is being separated out from Session object because of its size and sta
 ---
 
 ### POST [restBaseUrl]/getSessionByMacAddress
+
+This query returns a session object if found. If not, HTTP status "204 No content" will be returned.
+
 ##### Request
     {
       "macAddress": string (required)
@@ -57,9 +78,15 @@ UserGroup is being separated out from Session object because of its size and sta
 ---
 
 ### POST [restBaseUrl]/getUserGroups
+
+This gets all user groups. These user groups represent only the groups of the users that have been authenticated by ISE.
+
+If no user group is found, `userGroups` will have an empty array.
+
 ##### Request
     {
     }
+
 ##### Reponse
     {
       "userGroups": [
@@ -70,6 +97,13 @@ UserGroup is being separated out from Session object because of its size and sta
 ---
 
 ### POST [restBaseUrl]/getUserGroupByUserName
+
+This query returns an array of group object.
+
+If the user has no group association, `groups` will have an empty array.
+
+If user does not exist, HTTP status "204 No content" will be returned.
+
 ##### Request
     {
       "userName": string (required)
@@ -86,6 +120,9 @@ UserGroup is being separated out from Session object because of its size and sta
 # WS STOMP messaging
 
 ### sessionTopic
+This topic provides events of Session Directory updates. Only changes in sessions with IP addresses will be published.
+For creating a cache of sessions, the getSessions query can be used to build the initial cache.
+
     {
       "sessions": [ 
         array of session objects
@@ -95,6 +132,9 @@ UserGroup is being separated out from Session object because of its size and sta
 ---
 
 ### userGroupTopic
+This topic provides events for user groups updates. Only changes will be published. 
+For creating a cache of user groups, the getUserGroups query can be used to build the initial cache.
+
     {
       "userGroups": [
         array of userGroup objects
@@ -109,7 +149,7 @@ UserGroup is being separated out from Session object because of its size and sta
 
 | Name          | Type          | Description   |
 | ------------- | ------------- | ------------- |
-| timestamp     | Datetime      | The time that the session record was created or updated in ISE. |
+| timestamp     | ISO8601 Datetime      | The time that the session record was created or updated in ISE. |
 | state         | String        | <ul> <li>"AUTHENTICATING"</li><li>"AUTHENTICATED"</li><li>"POSTURED"</li><li>"STARTED"</li><li>"DISCONNECTED": Terminated session</li></ul> |
 | macAddress              | String | MAC address in uppercase colon separated format XX:XX:XX:XX:XX:XX |
 | ipAddresses | Array of strings | IPv4 or IPv6 addresses |

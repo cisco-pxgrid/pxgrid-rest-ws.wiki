@@ -16,7 +16,7 @@ This is ISE System Health service.
       // All nodes if not present
       "nodeName": string (optional),
       // Last 1 hour if not present
-      "startTime": Datetime (optional)
+      "startTime": ISO8601 Datetime (optional)
     }
 
 ##### Reponse
@@ -35,7 +35,7 @@ This is ISE System Health service.
       // All nodes if not present
       "nodeName": string (optional),
       // Last 1 hour if not present
-      "startTime": Datetime (optional)
+      "startTime": ISO8601 Datetime (optional)
     }
 ##### Reponse
     {
@@ -54,7 +54,7 @@ TODO To be completed...
 
 | Name          | Type          | Description   |
 | ------------- | ------------- | ------------- |
-| timestamp     | Datetime      | The time this record was created in ISE. |
+| timestamp     | ISO8601 Datetime      | The time this record was created in ISE. |
 | serverName    | string | ISE server name where data is recorded |
 | ioWait | number | Percentage of I/O wait for the last 5 minute? |
 | cpuUsage | number | Percentage of CPU usage for the last 5 minute? |

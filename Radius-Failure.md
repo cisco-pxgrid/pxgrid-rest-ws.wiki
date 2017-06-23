@@ -1,5 +1,6 @@
 # Service: com.cisco.ise.radius
-This service provides information about Radius Failures.
+This service provides information about Radius protocol. [RFC2865](https://tools.ietf.org/html/rfc2865)
+
 
 # Service properties
 | Name          | Description   | Example       |
@@ -13,6 +14,12 @@ This service provides information about Radius Failures.
 # REST APIs
 
 ### POST [restBaseUrl]/getFailures
+
+This gets the Radius authentication failures since `startTimestamp`
+If `startTimestamp` is not specified, the failures for the last hour is returned.
+
+If no failure is found, `failures` attribute will contain an empty array.
+
 ##### Request
     {
       // Last one hour if not specified
@@ -29,6 +36,11 @@ This service provides information about Radius Failures.
 ---
 
 ### POST [restBaseUrl]/getFailureById
+
+This gets the failure object with the specified `id`.
+
+If not found, HTTP status "204 No content" will be returned.
+
 ##### Request
     {
       "id": ID of the entry (required)
@@ -42,6 +54,8 @@ This service provides information about Radius Failures.
 ---
 
 # WS STOMP messaging
+
+The topic provides events of Radius failures.
 
 ### failureTopic
     {
@@ -59,14 +73,14 @@ This service provides information about Radius Failures.
 | Name          | Type          | Description   |
 | ------------- | ------------- | ------------- |
 | id            | string | |
-| timestamp     | Datetime      | The time this record was created in ISE. |
-| failureReason | string        | |
+| timestamp     | ISO8601 Datetime      | The time this record was created in ISE. |
+| failureReason | string        | The reason for the authentication failure |
 | userName      | string        | |
 | serverName    | string | ISE server name where failure occured |
 | authenticationProtocol | string | |
 | deviceType    | string | |
 | location      | string | |
-| callingStationId | string | |
+| callingStationId | string | Radius Calling-Station-ID |
 | auditSessionId | string | |
 | nasIpAddress  | string | |
 | nasPortId | string | |
