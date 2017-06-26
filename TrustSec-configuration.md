@@ -1,5 +1,6 @@
 # Service: com.cisco.ise.config.trustsec
-This provides information for TrustSec configuration.
+
+This provides the configuration for TrustSec.
 
 # Service properties
 | Name          | Description   | Example       |
@@ -13,6 +14,13 @@ This provides information for TrustSec configuration.
 # REST APIs
 
 ### POST [restBaseUrl]/getSecurityGroups
+
+The is used to get security groups.
+The security group `id` can be specified. If not specified, all security groups are returned.
+
+If no request parameter is used, an empty json structure must be sent.
+If no security group is found, `securityGroups` will have an empty array.
+
 ##### Request
     {      
       // Returns all if ID not specified
@@ -29,6 +37,13 @@ This provides information for TrustSec configuration.
 ---
 
 ### POST [restBaseUrl]/getSecurityGroupAcls
+
+The is used to get security group ACLs.
+The `id` for security group ACLs can be specified. If not specified, all security group ACLs are returned.
+
+If no request parameter is used, an empty json structure must be sent.
+If no security group ACL is found, `securityGroupAcls` will have an empty array.
+
 ##### Request
     {
       // Returns all if ID not specified
@@ -45,6 +60,12 @@ This provides information for TrustSec configuration.
 ---
 
 ### POST [restBaseUrl]/getEgressPolicies
+
+This is used to get egress policies.
+
+An empty json structure must be sent as the request.
+If no egress policy is found, `egressPolicies` will have an empty array.
+
 ##### Request
     {
     }
@@ -59,6 +80,12 @@ This provides information for TrustSec configuration.
 ---
 
 ### POST [restBaseUrl]/getEgressMatrices
+
+This is used to get egress policies.
+
+An empty json structure must be sent as the request.
+If no egress matrix is found, `egressMatrices` will have an empty array.
+
 ##### Request
     {
     }
@@ -75,6 +102,9 @@ This provides information for TrustSec configuration.
 # WS STOMP
 
 ### securityGroupTopic
+
+This topic provides events of security group configuration changes.
+
     {
       "operation": operation type,
       "securityGroup": securityGroup object      
