@@ -4,9 +4,19 @@ pxGrid nodes connect to pxGrid Controller to perform control operations that fac
 
 This guide discuss REST APIs use by consumer nodes.
 
+
 # REST APIs
 
-The REST APIs are all POST methods using JSON. 'Content-Type' and 'Accept' are 'application/json'
+The REST APIs are all POST methods using JSON:
+
+```
+Request URL: https://<pxgrid-hostname>:8910/pxgrid/control/[method]
+Request Method: POST
+Content-Type: application/json
+Accept: application/json
+Authorization: Basic [nodeName]:[password if password-based authentication, otherwise empty string]
+```
+
 
 Steps required before accessing pxGrid supported services:
 
@@ -50,6 +60,9 @@ For DISABLED state, the recommended wait time between AccountActivate calls is a
 ```
 https://<pxgrid-hostname>:8910/pxgrid/control/ServiceLookup
 ```
+
+ServiceLookup is used to find a service and its properties.
+The name of the service should be given in its corresponding documentation.
 
 ServiceLookup returns a list of nodes providing the service.
 It contains a set of properties specific to the service. The properties can be URLs, topic names...etc.

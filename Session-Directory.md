@@ -208,30 +208,25 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
 ##### Samples
 
     "session" object
-    {  
-       "updateTime":"2017-04-28T07:33:34.291-07:00",
-       "state":"STARTED",
-       "userName":"user1",
-       "callingStationId":"00:11:22:33:44:55",
-       "auditSessionId":"101",
-       "ipAddresses":[  
-          "1.2.3.4"
-       ],
-       "macAddress":"00:11:22:33:44:55",
-       "nasIpAddress":"172.21.170.242",
-       "endpointProfile":"FreeBSD-Workstation",
-       "endpointOperatingSystem":"FreeBSD 7.1-RELEASE - 9.0-CURRENT (accuracy 98%)",
-       "adNormalizedUser":"user1",
-       "providers":[  
-          "None"
-       ],
-       "endpointCheckResult":"none",
-       "identitySourcePortStart":0,
-       "identitySourcePortEnd":0,
-       "identitySourcePortFirst":0,
-       "networkDeviceProfileName":"Cisco"
-    }
-
+    
+    {
+  		"timestamp": "2017-06-29T13:22:46.788-07:00",
+  		"state": "STARTED",
+  		"userName": "user1",
+  		"callingStationId": "00:11:22:33:44:55",
+  		"auditSessionId": "101",
+  		"ipAddresses": ["1.2.3.4"],
+  		"macAddress": "00:11:22:33:44:55",
+  		"nasIpAddress": "172.21.170.242",
+  		"adNormalizedUser": "user1",
+  		"providers": ["None"],
+  		"endpointCheckResult": "none",
+  		"identitySourcePortStart": 0,
+  		"identitySourcePortEnd": 0,
+  		"identitySourcePortFirst": 0,
+  		"networkDeviceProfileName": "Cisco"
+	  }
+    
     "userGroup" object
     {  
        "userName":"user1",
