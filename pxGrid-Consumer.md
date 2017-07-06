@@ -116,6 +116,14 @@ In the case of ISE, the secret is used as the pasword of HTTP Basic Auth.
 ```
 
 ---
+
+# pxGrid high availability
+
+Multiple pxGrid nodes can be enabled in ISE to provide high availability. All the pxGrid nodes provide the same functionality. A client should be configured with the IP addresses to all and make the REST call until one of the nodes works.
+
+If none of the nodes work, it is recommended to retry at least 60 seconds later.
+
+---
 # pxGrid account authentication
 pxGrid account can be authenticated by password or certificate.
 
