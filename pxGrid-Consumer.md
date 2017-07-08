@@ -37,8 +37,9 @@ Consumer must activate the account before proceeding to other APIs.
 The 'accountState' in the response can be PENDING, DISABLED or ENABLED.
 ISE UI will display the new account in PENDING state for administrator to approve.
 
-For PENDING state, the recommended wait time between AccountActivate calls is at least 60 seconds.
-For DISABLED state, the recommended wait time between AccountActivate calls is at least 5 minutes.
+For PENDING state, the recommended wait time for retrying AccountActivate is at least 60 seconds.
+For DISABLED state, the recommended wait time for retrying AccountActivate is at least 5 minutes.
+Once ENABLED state is responded, the consumer can continue to use other APIs.
 
 ##### Request sample
 ```javascript
@@ -144,6 +145,8 @@ For password-based authentication only. AccountCreate feature is disabled by def
 This REST call does not require authentication.
 
 It creates an account for the node and returns a generated password for subsequence REST calls.
+
+If an account with the same nodeName already exist, an HTTP "409 Conflict" will be returned.
 
 ##### Request sample
 ```javascript
