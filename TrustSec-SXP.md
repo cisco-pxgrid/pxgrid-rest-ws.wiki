@@ -51,6 +51,7 @@ This is ISE SXP service.
 | ipPrefix | String | |
 | source | String | |
 | peerSequence | String | |
+| vpn | String | |
 
 
 
