@@ -16,6 +16,13 @@ This is Adaptive Network Control configuration service
 ---
 
 # REST APIs
+The set of apply/clear endpoint policy calls are asynchronous.
+When triggered, they return a status object with operation ID and status.
+One can either subscribe to statusTopic for updates of operation status.
+Or periodically query the operation with getOperationStatus.
+
+Operation will always finish and set status to success or failure. If it takes too long, it will timeout and set status to failure.
+getOperationStatus can query operations for up to an hour. Older operation status are purged from the system.
 
 ### POST [restBaseUrl]/applyEndpointPolicyByIpAddress
 ##### Request
@@ -66,7 +73,7 @@ This is Adaptive Network Control configuration service
     }
 
 
-### POST [restBaseUrl]/getStatus
+### POST [restBaseUrl]/getOperationStatus
 ##### Request
     {
       "operationId": string (required)
@@ -132,7 +139,8 @@ This is Adaptive Network Control configuration service
 | Name          | Type          | Description   |
 | ------------- | ------------- | ------------- |
 | operationId   | string        | |
-| status        | string        | PENDING, SUCCESSFUL or FAILURE |
+| status        | string        | PENDING, SUCCESS or FAILURE |
+| failureReason | string        | The reason if it fails |
 
 
 
