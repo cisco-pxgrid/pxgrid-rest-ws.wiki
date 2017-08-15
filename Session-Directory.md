@@ -120,7 +120,12 @@ If user does not exist, HTTP status "204 No content" will be returned.
 # WS STOMP messaging
 
 ### sessionTopic
-This topic provides events of Session Directory updates. Only changes in sessions with IP addresses will be published.
+This topic provides events of Session Directory updates.
+Events are only published if all these are true:
+- Session has IP address.
+- A new session, or change in session attributes apart from timestamps and statictics.
+- Session updated by Radius Accounting, AD probe, profiler, posture and MDM syslogs.
+
 For creating a cache of sessions, the getSessions query can be used to build the initial cache.
 
     {
