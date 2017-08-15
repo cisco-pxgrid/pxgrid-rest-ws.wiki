@@ -1,6 +1,7 @@
 # Service: com.cisco.ise.config.anc
 
-This is Adaptive Network Control configuration service
+This is Adaptive Network Control configuration service.
+This is available in ISE 2.4
 
 # Service properties
 | Name          | Description   | Example       |

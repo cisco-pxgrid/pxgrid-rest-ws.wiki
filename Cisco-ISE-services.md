@@ -62,3 +62,5 @@ The followings are detailed reference guides for each service:
 - [TrustSec SXP](TrustSec-SXP)
 - [TrustSec configuration](Trustsec-configuration)
 - [Profiler configuration](Profiler-configuration)
+- [Pubsub](Pubsub)
+- [ANC configuration](ANC-configuration)
