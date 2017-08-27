@@ -7,12 +7,17 @@ Cisco ISE provides services via REST and WebSocket with pxGrid support.
 For consistency, all REST APIs use POST method. For JSON requests, even when there is no attributes,
 an empty JSON structure must be used. HTTP status code 204 signifies item not found.
 
-##### WebSocket
+##### WebSocket Pubsub service
 
 The purpose of using WebSocket is to compliment REST with a push mechanism.
 The WebSocket connection of Cisco ISE implements a Pubsub messaging system,
 where [STOMP](https://stomp.github.io/) is being used as the messaging protocol.
 
+The WebSocket Pubsub service of ISE is presented as a separate service such that:
+- Each service does not need to implement the same pubsub logic
+- Easier to move to a different messaging system
+
+Because it is a separate service, client will require a second lookup to this pubsub service.
 
 ### Examples
 

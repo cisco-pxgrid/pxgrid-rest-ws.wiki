@@ -8,8 +8,6 @@ This is available in ISE 2.4
 | ------------- | ------------- | ------------- | 
 | restBaseUrl | | https://ise-host1:8910/pxgrid/ise/config/anc |
 | wsPubsubService | | com.cisco.ise.pubsub |
-| policyTopic | | /topic/com.cisco.ise.config.anc.policy |
-| endpointTopic | | /topic/com.cisco.ise.config.anc.endpoint |
 | statusTopic | | /topic/com.cisco.ise.config.anc.status |
 
 ---
@@ -55,9 +53,10 @@ If policy does not exist, HTTP status "204 No content" will be returned with emp
 ---
 
 ### POST [restBaseUrl]/createPolicy
-This is no response body for this query.
-If policy is created, HTTP status "200" will be returned.
-If name is already used in an existing policy, HTTP status "409 Conflict" will be returned.
+There is no need to set the "id" field for the request policy object.
+After successful creation, the "id" field will be populated in the returned policy object
+
+If the policy name is already used in an existing policy, HTTP status "409 Conflict" will be returned.
 
 ##### Request
     {
@@ -65,14 +64,13 @@ If name is already used in an existing policy, HTTP status "409 Conflict" will b
     }
 
 ##### Reponse
-    (empty)
+    {
+      policy object
+    }
 
 ---
 
 ### POST [restBaseUrl]/updatePolicy
-This is no response body for this query.
-If policy is updated, HTTP status "200" will be returned.
-If policy does not exist, HTTP status "204 No content" will be returned.
 
 ##### Request
     {
@@ -80,18 +78,20 @@ If policy does not exist, HTTP status "204 No content" will be returned.
     }
 
 ##### Reponse
-    (empty)
+    {
+      policy object
+    }
 
 ---
 
-### POST [restBaseUrl]/deletePolicyByName
+### POST [restBaseUrl]/deletePolicyById
 This is no response body for this query.
 If policy is deleted, HTTP status "200" will be returned.
 If policy does not exist, HTTP status "204 No content" will be returned.
 
 ##### Request
     {
-      "name": string (required)
+      "id": string (required)
     }
 
 ##### Reponse
@@ -129,12 +129,12 @@ If no endpoint policy is found, `endpointPolicies` will have an empty array.
       ]
     }
 
-### POST [restBaseUrl]/getEndpointByPolicyName
+### POST [restBaseUrl]/getEndpointByMacAddress
 If endpoint does not exist, HTTP status "204 No content" will be returned.
 
 ##### Request
     {
-      "policyName": string (required)
+      "macAddress": string (required)
     }
 
 ##### Reponse
@@ -239,12 +239,14 @@ If operation does not exist, HTTP status "204 No content" will be returned.
 ### "policy" object
 | Name          | Type          | Description   |
 | ------------- | ------------- | ------------- |
+| id            | string        |               |
 | name          | string        | |
 | actions       | array of action type        | |
 
 ### "endpoint" object
 | Name          | Type          | Description   |
 | ------------- | ------------- | ------------- |
+| id            | string        |               |
 | policyName    | string        | |
 | macAddress    | string        | |
 
@@ -262,4 +264,30 @@ If operation does not exist, HTTP status "204 No content" will be returned.
 | failureReason | string        | The reason if it fails |
 
 
+##### Samples
 
+    "policy" object
+    {
+      "id":"5caf94c4-1bf9-493c-8505-89cd0e36fbda",
+      "name":"p2",
+      "actions":["QUARANTINE"]
+    }
+
+    "status" object
+    {
+      "operationId":"pxgrid-001.cisco.com:2",
+      "status":"SUCCESS"
+    }
+
+    endpoints array
+    {
+    	"endpoints": [{
+    		"id": "0d1f7169-108a-44da-b407-5db1da722f6a",
+    		"policyName": "p2",
+    		"macAddress": "33:33:33:33:33:33"
+    	}, {
+    		"id": "2c46003d-a22f-4fee-8975-d93945a6552a",
+    		"policyName": "p1",
+    		"macAddress": "00:11:22:33:44:55"
+    	}]
+    }
