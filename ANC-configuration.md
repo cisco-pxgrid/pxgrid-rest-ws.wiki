@@ -183,7 +183,7 @@ Apply a policy to the endpoint using MAC Address
       status object
     }
 
-### POST [restBaseUrl]/clearEndpointPolicyByMacAddress
+### POST [restBaseUrl]/clearEndpointByMacAddress
 ##### Request
     {
       "policyName": string (required),
