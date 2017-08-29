@@ -107,10 +107,10 @@ Since Radius Disconnect involves remote calls and retries, the activity may take
 Thus, "apply/clear" endpoint calls are asynchronous.
 When triggered, they return a status object with operation ID and status.
 One can either subscribe to statusTopic for updates of operation status.
-Or periodically query the operation with getOperationStatus.
+Or periodically query the operation with `getOperationStatus`.
 
 Operation will always finish and set status to success or failure. If it takes too long, it will timeout and set status to failure.
-getOperationStatus can query operations for up to an hour. Older operation status are purged from the system.
+`getOperationStatus` can query operations for up to an hour. Older operation status are purged from the system.
 
 ### POST [restBaseUrl]/getEndpoints
 This is used to get endpoints with policies applied
@@ -143,7 +143,9 @@ If endpoint does not exist, HTTP status "204 No content" will be returned.
     }
 
 
-### POST [restBaseUrl]/applyEndpointPolicyByIpAddress
+### POST [restBaseUrl]/applyEndpointByIpAddress
+Apply a policy to the endpoint using IP Address
+
 ##### Request
     {
       "policyName": string (required),
@@ -155,7 +157,9 @@ If endpoint does not exist, HTTP status "204 No content" will be returned.
       status object
     }
 
-### POST [restBaseUrl]/applyEndpointPolicyByMacAddress
+### POST [restBaseUrl]/applyEndpointByMacAddress
+Apply a policy to the endpoint using MAC Address
+
 ##### Request
     {
       "policyName": string (required),
@@ -167,7 +171,7 @@ If endpoint does not exist, HTTP status "204 No content" will be returned.
       status object
     }
 
-### POST [restBaseUrl]/clearEndpointPolicyByIpAddress
+### POST [restBaseUrl]/clearEndpointByIpAddress
 ##### Request
     {
       "policyName": string (required),
