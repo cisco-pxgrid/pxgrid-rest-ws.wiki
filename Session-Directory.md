@@ -14,7 +14,7 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 
 
 # Service properties
-| Name          | Description   | Example       |
+| Name          | Description   | Example values |
 | ------------- | ------------- | ------------- | 
 | restBaseUrl | The base URL for REST APIs | https://[ise-host1]:8910/pxgrid/ise/session |
 | wsPubsubService | The WebSocket Pubsub service name | com.cisco.ise.pubsub |
@@ -155,63 +155,79 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
 
 ### "session" object
 
-| Name          | Type          | Description   |
-| ------------- | ------------- | ------------- |
-| timestamp     | ISO8601 Datetime      | The time that the session record was created or updated in ISE. |
-| state         | String        | <ul> <li>"AUTHENTICATING"</li><li>"AUTHENTICATED"</li><li>"POSTURED"</li><li>"STARTED"</li><li>"DISCONNECTED": Terminated session</li></ul> |
-| macAddress              | String | MAC address in uppercase colon separated format XX:XX:XX:XX:XX:XX |
-| ipAddresses | Array of strings | IPv4 or IPv6 addresses |
-| callingStationId | String | |
-| calledStationId | String | |
-| auditSessionId          | String      | This is Audit Session ID generated uniquely by switch/router for a given session. |
-| userName                | String      | |
-| nasIpAddress            | String      | IPv4 or IPv6 address |
-| nasPortId | String | |
-| nasPortType | String | |
-| nasIdentifier | String | |
-| postureStatus | String | Posture status of the endpoint. Such as running, complete...etc |
-| endpointProfile | String | |
-| endpointOperatingSystem | String | |
-| ctsSecurityGroup | String | This is the Trustsec security group name |
-| adNormalizedUser | String | |
-| adUserDomainName | String | |
-| adHostDomainName | String | |
-| adUserNetBiosName | String | |
-| adHostNetBiosName | String | |
-| adUserResolvedIdentities | String | |
-| adUserResolvedDns | String | |
-| adHostResolvedIdentities | String | |
-| adHostResolvedDns | String | |
-| providers | Arrays of string | Providers of this session information: <ul><li>WMI</li><li>Agent</li><li> Syslog</li><li>Rest</li><li>Span</li><li>DHCP</li><li>EndPoint</li> |
-| endpointCheckResult | String | |
-| endpointCheckTime | Datetime | |
-| identitySourcePortStart | String | Start of source port range of the virtual desktop environment |
-| identitySourcePortEnd | String | End of source port range of the virtual desktop environment |
-| identitySourcePortFirst | String | First source port of the virtual desktop environment |
-| terminalServerAgentId | String | Terminal Server Agent ID |
-| isMachineAuthentication | String | Determine if this is a machine or not: <ul><li>true for a machine</li><li>false for not a machine</li><li>if not present for unknown type</li></ul> |
-| serviceType | String | |
-| tunnelPrivateGroupId | String | |
-| airespaceWlanId | String | |
-| networkDeviceProfileName | String | |
-| radiusFlowType | String | |
-| ssid | String | |
+| Name         | Type         | Description   | ISE version  |
+| ------------ | ------------ | ------------  | ------------ |
+| timestamp     | ISO8601 Datetime      | The time that the session record was created or updated in ISE. | 2.3 |
+| state         | String        | <ul> <li>"AUTHENTICATING"</li><li>"AUTHENTICATED"</li><li>"POSTURED"</li><li>"STARTED"</li><li>"DISCONNECTED": Terminated session</li></ul> | 2.3 |
+| macAddress              | String | MAC address in uppercase colon separated format XX:XX:XX:XX:XX:XX | 2.3 |
+| ipAddresses | Array of strings | IPv4 or IPv6 addresses | 2.3 |
+| callingStationId | String | | 2.3 |
+| calledStationId | String | | 2.3 |
+| auditSessionId          | String      | This is Audit Session ID generated uniquely by switch/router for a given session. | 2.3 |
+| userName                | String      | | 2.3 |
+| nasIpAddress            | String      | IPv4 or IPv6 address | 2.3 |
+| nasPortId | String | | 2.3 |
+| nasPortType | String | | 2.3 |
+| nasIdentifier | String | | 2.3 |
+| postureStatus | String | Posture status of the endpoint. Such as running, complete...etc | 2.3 |
+| endpointProfile | String | | 2.3 |
+| endpointOperatingSystem | String | | 2.3 |
+| ctsSecurityGroup | String | This is the Trustsec security group name | 2.3 |
+| adNormalizedUser | String | | 2.3 |
+| adUserDomainName | String | | 2.3 |
+| adHostDomainName | String | | 2.3 |
+| adUserNetBiosName | String | | 2.3 |
+| adHostNetBiosName | String | | 2.3 |
+| adUserResolvedIdentities | String | | 2.3 |
+| adUserResolvedDns | String | | 2.3 |
+| adHostResolvedIdentities | String | | 2.3 |
+| adHostResolvedDns | String | | 2.3 |
+| providers | Arrays of string | Providers of this session information: <ul><li>WMI</li><li>Agent</li><li> Syslog</li><li>Rest</li><li>Span</li><li>DHCP</li><li>EndPoint</li> | 2.3 |
+| endpointCheckResult | String | | 2.3 |
+| endpointCheckTime | Datetime | | 2.3 |
+| identitySourcePortStart | String | Start of source port range of the virtual desktop environment | 2.3 |
+| identitySourcePortEnd | String | End of source port range of the virtual desktop environment | 2.3 |
+| identitySourcePortFirst | String | First source port of the virtual desktop environment | 2.3 |
+| terminalServerAgentId | String | Terminal Server Agent ID | 2.3 |
+| isMachineAuthentication | String | Determine if this is a machine or not: <ul><li>true for a machine</li><li>false for not a machine</li><li>if not present for unknown type</li></ul> | 2.3 |
+| serviceType | String | | 2.3 |
+| tunnelPrivateGroupId | String | | 2.3 |
+| airespaceWlanId | String | | 2.3 |
+| networkDeviceProfileName | String | | 2.3 |
+| radiusFlowType | String | | 2.3 |
+| ssid | String | | 2.3 |
+| mdmMacAddress | string | | 2.4 |
+| mdmOsVersion | string | | 2.4 |
+| mdmRegistrationStatus | string | Registered or Not-Registered | 2.4 |
+| mdmComplianceStatus | string | Compliant or Not-Compliant | 2.4 |
+| mdmDiskEncryptionStatus | string | | 2.4 |
+| mdmJailBroken | string | | 2.4 |
+| mdmPinLocked | string | | 2.4 |
+| mdmModel | string | | 2.4 |
+| mdmManufacturer | string | | 2.4 |
+| mdmImei | string | | 2.4 |
+| mdmMeid | string | | 2.4 |
+| mdmUdid | string | | 2.4 |
+| mdmSerialNumber | string | | 2.4 |
+| mdmLocation | string | | 2.4 |
+| mdmDeviceManager | string | | 2.4 |
+| mdmLastSyncTime | string | | 2.4 |
 
 
 ### "userGroup" object
 
-| Name          | Type          | Description   |
-| ------------- | ------------- | ------------- |
-| userName | String | |
-| groups | array of group objects | |
+| Name         | Type         | Description   | ISE version  |
+| ------------ | ------------ | ------------  | ------------ |
+| userName | String | | 2.3 |
+| groups | array of group objects | | 2.3 |
 
 
 ### "group" object
 
-| Name          | Type          | Description   |
-| ------------- | ------------- | ------------- |
-| name    | String | |
-| type    | String      | Type of group: <ul><li>ACTIVE_DIRECTORY</li><li>IDENTITY</li><li>EXTERNAL</li><li>INTERESTING_ACTIVE_DIRECTORY</li></ul> |
+| Name         | Type         | Description   | ISE version  |
+| ------------ | ------------ | ------------  | ------------ |
+| name    | String | | 2.3 |
+| type    | String      | Type of group: <ul><li>ACTIVE_DIRECTORY</li><li>IDENTITY</li><li>EXTERNAL</li><li>INTERESTING_ACTIVE_DIRECTORY</li></ul> | 2.3 |
 
 ##### Samples
 

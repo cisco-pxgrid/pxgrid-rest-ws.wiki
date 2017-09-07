@@ -241,18 +241,19 @@ If operation does not exist, HTTP status "204 No content" will be returned.
 - DELETE
 
 ### "policy" object
-| Name          | Type          | Description   |
-| ------------- | ------------- | ------------- |
-| id            | string        |               |
-| name          | string        | |
-| actions       | array of action type        | |
+
+| Name         | Type         | Description   | ISE version  |
+| ------------ | ------------ | ------------  | ------------ |
+| id            | string        |               | 2.4 |
+| name          | string        | | 2.4 |
+| actions       | array of action type        | | 2.4 |
 
 ### "endpoint" object
-| Name          | Type          | Description   |
-| ------------- | ------------- | ------------- |
-| id            | string        |               |
-| policyName    | string        | |
-| macAddress    | string        | |
+| Name         | Type         | Description   | ISE version  |
+| ------------ | ------------ | ------------  | ------------ |
+| id            | string        |               | 2.4 | 
+| policyName    | string        | | 2.4 |
+| macAddress    | string        | | 2.4 |
 
 ### "action" type
 "action" type can be on of the following strings:
@@ -261,11 +262,11 @@ If operation does not exist, HTTP status "204 No content" will be returned.
 - PORT_BOUNCE
    
 ### "status" object
-| Name          | Type          | Description   |
-| ------------- | ------------- | ------------- |
-| operationId   | string        | |
-| status        | string        | RUNNING, SUCCESS or FAILURE |
-| failureReason | string        | The reason if it fails |
+| Name         | Type         | Description   | ISE version  |
+| ------------ | ------------ | ------------  | ------------ |
+| operationId   | string        | | 2.4 |
+| status        | string        | RUNNING, SUCCESS or FAILURE | 2.4 |
+| failureReason | string        | The reason if it fails | 2.4 |
 
 
 ##### Samples
