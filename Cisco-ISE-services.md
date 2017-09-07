@@ -9,15 +9,17 @@ an empty JSON structure must be used. HTTP status code 204 signifies item not fo
 
 ##### WebSocket Pubsub service
 
-The purpose of using WebSocket is to compliment REST with a push mechanism.
+The use of WebSocket is to compliment REST with a push mechanism.
 The WebSocket connection of Cisco ISE implements a Pubsub messaging system,
 where [STOMP](https://stomp.github.io/) is being used as the messaging protocol.
 
-The WebSocket Pubsub service of ISE is presented as a separate service such that:
-- Each service does not need to implement the same pubsub logic
-- Easier to move to a different messaging system
+This WebSocket Pubsub service of ISE is presented as a separate service such that:
+- Other ISE services do not need to implement the same pubsub logic
+- Pubsub service can be managed separately
 
 Because it is a separate service, client will require a second lookup to this pubsub service.
+For example, `ServiceLookup` for service such as Session Directory returns an attribute wsPubsubService that contains the the pubsub service name.
+This pubsub service name will be used in a second `ServiceLookup`.
 
 ### Examples
 
@@ -67,5 +69,5 @@ The followings are detailed reference guides for each service:
 - [TrustSec SXP](TrustSec-SXP)
 - [TrustSec configuration](Trustsec-configuration)
 - [Profiler configuration](Profiler-configuration)
-- [Pubsub](Pubsub)
 - [ANC configuration](ANC-configuration)
+- [Pubsub](Pubsub)
