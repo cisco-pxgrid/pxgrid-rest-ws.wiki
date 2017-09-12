@@ -215,16 +215,6 @@ If operation does not exist, HTTP status "204 No content" will be returned.
 
 # WS STOMP messaging
 
-### policyTopic
-    {
-      policy object
-    }
-
-### endpointTopic
-    {
-      endpoint object
-    }
-
 ### statusTopic
     {
       status object
