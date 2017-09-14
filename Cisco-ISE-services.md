@@ -1,6 +1,7 @@
 # Cisco ISE services with pxGrid support
 
 Cisco ISE provides services via REST and WebSocket with pxGrid support.
+Unless otherwise noted, REST and WebSocket support starts from ISE 2.3
 
 ##### REST APIs
 
