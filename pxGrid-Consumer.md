@@ -17,6 +17,7 @@ Accept: application/json
 Authorization: Basic [nodeName]:[password if password-based authentication, otherwise empty string]
 ```
 
+[nodeName] has a limit of 256 characters
 
 Steps required before accessing pxGrid supported services:
 
