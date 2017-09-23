@@ -71,4 +71,5 @@ The followings are detailed reference guides for each service:
 - [TrustSec configuration](Trustsec-configuration)
 - [Profiler configuration](Profiler-configuration)
 - [ANC configuration](ANC-configuration)
+- [MDM](MDM)
 - [Pubsub](Pubsub)

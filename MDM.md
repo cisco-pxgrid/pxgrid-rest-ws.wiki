@@ -1,22 +1,26 @@
 # Service: com.cisco.ise.mdm
 
-This is Mobile Device Management(MDM) service.
+This is Mobile Device Management (MDM) service.
 This is available in ISE 2.4
 
 # Service properties
 | Name          | Description   | Example       |
 | ------------- | ------------- | ------------- | 
-| restBaseUrl | | https://ise-host1:8910/pxgrid/ise/config/anc |
+| restBaseUrl | | https://[ise-host1]:8910/pxgrid/ise/mdm |
 | wsPubsubService | | com.cisco.ise.pubsub |
-| endpointTopic | | /topic/com.cisco.ise.mdm |
+| endpointTopic | | /topic/com.cisco.ise.mdm.endpoint |
+|  |  |  | 
+| restBaseURL | The base URL for REST APIs. This is deprecated from ISE 2.4 and will be removed in the future. Please use restBaseUrl, camelcase even for acronyms | https://[ise-host1]:8910/pxgrid/mdm/bd |
 
 ---
 
 # Authorization rules
-### under construction...
+
+### Still under construction...
+
 | Service      | Operation    | Description  |
 | ------------ | ------------ | ------------ |
-| com.cisco.ise.mdm | read | All gets |
+| com.cisco.ise.mdm | gets | All gets |
 | com.cisco.ise.pubsub | publish /topic/com.cisco.ise.mdm |
 | com.cisco.ise.pubsub | subscribe /topic/com.cisco.ise.mdm |
 
@@ -27,12 +31,68 @@ This is available in ISE 2.4
 ### POST [restBaseUrl]/getEndpoints
 
 This is used to get endpoints.
+An optional `filter` can be used in which entries matching the attributes specified will be returned.
 
-An empty json structure must be sent as the request.
+If no `filter` is used, an empty json structure must be sent as the request.
 If no policy is found, `endpoints` will have an empty array.
 
 ##### Request
     {
+      "filter": endpoint object (optional)
+    }
+
+##### Reponse
+    {
+      "endpoints": [
+        array of endpoint object      
+      ]
+    }
+
+---
+
+### POST [restBaseUrl]/getEndpointByMacAddress
+
+If not found, HTTP status "204 No content" will be returned.
+
+##### Request
+    {
+      "macAddress": string (required)
+    }
+
+##### Reponse
+    {
+      endpoint object      
+    }
+
+---
+### POST [restBaseUrl]/getEndpointsByType
+
+This is used to get endpoints by type, either non-compliant, registered or disconnected endpoints.
+
+If no policy is found, `endpoints` will have an empty array.
+
+##### Request
+    {
+      "type": endpoint type (required. values: NON_COMPLIANT, REGISTERED, DISCONNECTED)
+    }
+
+##### Reponse
+    {
+      "endpoints": [
+        array of endpoint object      
+      ]
+    }
+
+---
+### POST [restBaseUrl]/getEndpointsByOsType
+
+This is used to get endpoints by OS type, either ANDROID, IOS or WINDOWS.
+
+If no policy is found, `endpoints` will have an empty array.
+
+##### Request
+    {
+      "osType": OS type (required. values: ANDROID, IOS or WINDOWS)
     }
 
 ##### Reponse
@@ -54,12 +114,6 @@ If no policy is found, `endpoints` will have an empty array.
 ---
 
 # Objects
-
-### "operation" type
-"operation" type one of the following strings:
-- CREATE
-- UPDATE
-- DELETE
 
 ### "endpoint" object
 

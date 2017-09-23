@@ -16,8 +16,8 @@ This is available in ISE 2.4
 ### under construction...
 | Service      | Operation    | Description  |
 | ------------ | ------------ | ------------ |
-| com.cisco.ise.config.anc | read | All gets |
-| com.cisco.ise.config.anc | write | All create/update/delete/apply/clear |
+| com.cisco.ise.config.anc | gets | All gets |
+| com.cisco.ise.config.anc | updates | All create/update/delete/apply/clear |
 | com.cisco.ise.pubsub | publish /topic/com.cisco.ise.config.anc.status |
 | com.cisco.ise.pubsub | subscribe /topic/com.cisco.ise.config.anc.status |
 
@@ -266,6 +266,7 @@ If operation does not exist, HTTP status "204 No content" will be returned.
 | Name         | Type         | Description   | ISE version  |
 | ------------ | ------------ | ------------  | ------------ |
 | operationId   | string        | | 2.4 |
+| macAddress    | string        | MAC address where operation is performed | 2.4 |
 | status        | string        | RUNNING, SUCCESS or FAILURE | 2.4 |
 | failureReason | string        | The reason if it fails | 2.4 |
 
