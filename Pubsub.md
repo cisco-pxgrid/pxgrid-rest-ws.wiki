@@ -10,4 +10,13 @@ Subscribers are required to re-subscribe after re-connection.
 | ------------- | ------------- | ------------- | 
 | wsUrl         |               | wss://ise-host1:8910/pxgrid/ise/pubsub |
 
+# Timeouts and limits
+To protect the messaging system, ISE WS Pubsub service has these soft limits:
+- 200 connections per ISE node
+- 2 connections per user
+- 6 connections per source IP address
+- 100K bytes message size
+- 60 seconds send timeout
+- 60 seconds ping timeout
+
 ---

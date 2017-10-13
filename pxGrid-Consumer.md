@@ -5,7 +5,7 @@ pxGrid nodes connect to pxGrid Controller to perform control operations that fac
 This guide discuss REST APIs use by consumer nodes.
 
 
-# REST APIs
+# pxGrid Control REST APIs
 
 The REST APIs are all POST methods using JSON:
 

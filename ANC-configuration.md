@@ -13,11 +13,11 @@ This is available in ISE 2.4
 ---
 
 # Authorization rules
-### under construction...
+### still under construction...
 | Service      | Operation    | Description  |
 | ------------ | ------------ | ------------ |
-| com.cisco.ise.config.anc | gets | All gets |
-| com.cisco.ise.config.anc | updates | All create/update/delete/apply/clear |
+| com.cisco.ise.config.anc | gets | All get operations |
+| com.cisco.ise.config.anc | sets | All create/update/delete/apply/clear operations |
 | com.cisco.ise.pubsub | publish /topic/com.cisco.ise.config.anc.status |
 | com.cisco.ise.pubsub | subscribe /topic/com.cisco.ise.config.anc.status |
 
@@ -168,6 +168,7 @@ Apply a policy to the endpoint using IP Address
       status object
     }
 
+
 ### POST [restBaseUrl]/applyEndpointByMacAddress
 Apply a policy to the endpoint using MAC Address
 
@@ -175,18 +176,6 @@ Apply a policy to the endpoint using MAC Address
     {
       "policyName": string (required),
       "macAddress": string (required)
-    }
-
-##### Reponse
-    {
-      status object
-    }
-
-### POST [restBaseUrl]/clearEndpointByIpAddress
-##### Request
-    {
-      "policyName": string (required),
-      "ipAddress": string (required)
     }
 
 ##### Reponse

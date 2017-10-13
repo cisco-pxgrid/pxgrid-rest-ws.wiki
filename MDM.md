@@ -15,14 +15,12 @@ This is available in ISE 2.4
 ---
 
 # Authorization rules
-
-### Still under construction...
-
+### still under construction...
 | Service      | Operation    | Description  |
 | ------------ | ------------ | ------------ |
-| com.cisco.ise.mdm | gets | All gets |
-| com.cisco.ise.pubsub | publish /topic/com.cisco.ise.mdm |
-| com.cisco.ise.pubsub | subscribe /topic/com.cisco.ise.mdm |
+| com.cisco.ise.mdm | gets | All get operations |
+| com.cisco.ise.pubsub | publish /topic/com.cisco.ise.mdm | |
+| com.cisco.ise.pubsub | subscribe /topic/com.cisco.ise.mdm | |
 
 ---
 
@@ -137,8 +135,14 @@ If no policy is found, `endpoints` will have an empty array.
 | lastSyncTime | Datetime | | 2.4 |
 
 ##### Samples
-
-    "endpoint" object
     {
-      // TODO
+    	"endpoints": [{
+    		"macAddress": "F8:27:93:C7:4E:9F",
+    		"registrationStatus": "false",
+    		"complianceStatus": "false",
+    		"diskEncryptionStatus": "false",
+    		"jailBroken": "false",
+    		"pinLocked": "false",
+    		"deviceManager": "sns"
+    	}]
     }

@@ -23,6 +23,15 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 |  |  |  | 
 | restBaseURL | The base URL for REST APIs. This is deprecated from ISE 2.3 and will be removed in the future. Please use restBaseUrl, camelcase even for acronyms | https://[ise-host1]:8910/pxgrid/ise/session |
 
+# Authorizations
+### still under construction...
+| Service      | Operation    | Description  |
+| ------------ | ------------ | ------------ |
+| com.cisco.ise.session | gets | All get operations |
+| com.cisco.ise.pubsub | publish /topic/com.cisco.ise.session | |
+| com.cisco.ise.pubsub | publish /topic/com.cisco.ise.session.group | |
+| com.cisco.ise.pubsub | subscribe /topic/com.cisco.ise.session | |
+| com.cisco.ise.pubsub | subscribe /topic/com.cisco.ise.session.group | |
 
 ---
 
@@ -196,6 +205,7 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
 | networkDeviceProfileName | String | | 2.3 |
 | radiusFlowType | String | | 2.3 |
 | ssid | String | | 2.3 |
+| ancPolicy | string | The ANC policy applied to this endpoint | 2.4 |
 | mdmMacAddress | string | | 2.4 |
 | mdmOsVersion | string | | 2.4 |
 | mdmRegistrationStatus | string | Registered or Not-Registered | 2.4 |

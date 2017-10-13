@@ -1,7 +1,5 @@
 # Provider using pxGrid
 
-Still under contruction...
-
 pxGrid nodes connect to pxGrid Controller to perform control operations that facilitates communications between consumer nodes and provider nodes.
 
 This guide discuss REST APIs use by provider nodes.
@@ -20,13 +18,14 @@ Authorization: Basic [nodeName]:[password if password-based authentication, othe
 ```
 
 
-Steps required before accessing pxGrid supported services:
+Steps required for providing pxGrid supported services:
 
 | | Name | Description |
 | --- | ---- | ----------- |
 | 1 | AccountActivation | Activate once at provider startup |
 | 2 | ServiceRegister/ServiceReregister/ServiceUnregister |  |
 | 3 | AccessSecret | Get unique secret between 2 nodes |
+| 4 | Authorization | If required, this is used to check authorization |
 
 ---
 
@@ -64,7 +63,10 @@ Once ENABLED state is responded, the consumer can continue to use other APIs.
 https://<pxgrid-hostname>:8910/pxgrid/control/ServiceRegister
 ```
 
-ServiceRegister is used to register a service and its properties.
+ServiceRegister is used to register a service with its `properties` and `authorizations`.
+`properties` will be sent to the consumers who is looking up for the service.
+
+`authorizations` are services and operations this provider will used for `Authorization` API. This lets the pxGrid controller knows the possible combinations of services and operations, in which can be used to setup rules.
 
 ServiceRegister returns `id` and a `reregisterTimeMillis`.
 `id` is used for subsequence `ServiceReregister` and `ServiceUnregister` commands.
@@ -73,12 +75,32 @@ ServiceRegister returns `id` and a `reregisterTimeMillis`.
 ##### Request sample
 ```javascript
 {
-    "name":"com.cisco.ise.pubsub",
+    "name":"com.cisco.ise.config.anc",
     "nodeName":"ise-admin-pxgrid-002",
     "properties":
     {
-        "wsUrl":"wss://pxgrid-002.cisco.com:8910/pxgrid/ise/pubsub"
-    }
+        "restBaseUrl":"https://pxgrid-041.cisco.com:8910/pxgrid/ise/config/anc",
+        "wsPubsubService":"com.cisco.ise.pubsub",
+        "statusTopic":"/topic/com.cisco.ise.config.anc.status"
+    },
+    "authorizations":[
+      {
+         "service": "com.cisco.ise.config.anc",
+         "operation": "gets"
+      },
+      {
+         "service": "com.cisco.ise.config.anc",
+         "operation": "sets"
+      },
+      {
+         "service": "com.cisco.ise.pubsub",
+         "operation": "publish /topic/com.cisco.ise.config.anc.status"
+      },
+      {
+         "service": "com.cisco.ise.pubsub",
+         "operation": "subscribe /topic/com.cisco.ise.config.anc.status"
+      }
+    ]
 }
 ```
 ##### Response sample
@@ -158,6 +180,32 @@ In the case of ISE, the secret is used as the pasword of HTTP Basic Auth.
 ```javascript
 {
     "secret":"oWhgNC7oNpaulpJ6"
+}
+```
+
+---
+
+### Authorization
+```
+https://<pxgrid-hostname>:8910/pxgrid/control/Authorization
+```
+
+This is to check the authorization of the `requestNodeName` to see if it is allowed to perform `serviceOperation` of `serviceName`.
+The response `authorization` can be either `PERMIT` or `DENY`.
+
+##### Request sample
+```javascript
+{
+    "requestNodeName":"node1",
+	  "serviceName":"com.cisco.ise.config.anc",
+	  "serviceOperation":"gets"
+}
+```
+
+##### Response sample
+```javascript
+{
+    "authorization":"PERMIT"
 }
 ```
 
