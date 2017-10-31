@@ -34,7 +34,7 @@ Steps required for providing pxGrid supported services:
 https://<pxgrid-hostname>:8910/pxgrid/control/AccountActivate
 ```
 
-Consumer must activate the account before proceeding to other APIs.
+Client must activate the account before proceeding to other APIs.
 The 'accountState' in the response can be PENDING, DISABLED or ENABLED.
 ISE UI will display the new account in PENDING state for administrator to approve.
 
@@ -63,14 +63,16 @@ Once ENABLED state is responded, the consumer can continue to use other APIs.
 https://<pxgrid-hostname>:8910/pxgrid/control/ServiceRegister
 ```
 
-ServiceRegister is used to register a service with its `properties` and `authorizations`.
+ServiceRegister is used to register a service with its `properties` and `operations`.
 `properties` will be sent to the consumers who is looking up for the service.
 
-`authorizations` are services and operations this provider will used for `Authorization` API. This lets the pxGrid controller knows the possible combinations of services and operations, in which can be used to setup rules.
+`operations` are services and operations this provider will used for `Authorization` API. This lets the pxGrid controller knows the possible combinations of services and operations, in which can be used to setup rules.
 
 ServiceRegister returns `id` and a `reregisterTimeMillis`.
 `id` is used for subsequence `ServiceReregister` and `ServiceUnregister` commands.
-`reregisterTimeMillis` is the time in milliseconds that this service must re-register.
+
+`reregisterTimeMillis` is the time in milliseconds that this service must re-register in order to keep the service alive.
+Otherwise, pxGrid Controller will assume the service is no long available and remove the entry.
 
 ##### Request sample
 ```javascript
@@ -83,7 +85,7 @@ ServiceRegister returns `id` and a `reregisterTimeMillis`.
         "wsPubsubService":"com.cisco.ise.pubsub",
         "statusTopic":"/topic/com.cisco.ise.config.anc.status"
     },
-    "authorizations":[
+    "operations":[
       {
          "service": "com.cisco.ise.config.anc",
          "operation": "gets"
@@ -119,7 +121,8 @@ ServiceRegister returns `id` and a `reregisterTimeMillis`.
 https://<pxgrid-hostname>:8910/pxgrid/control/ServiceReregister
 ```
 
-ServiceReregister is used to signify that the service is still active
+ServiceReregister is used to signify that the service is still active.
+This must be periodically triggered according to the `reregisterTimeMillis`
 
 ServiceReregister returns nothing
 
@@ -219,13 +222,13 @@ If none of the nodes work, it is recommended to retry at least 60 seconds later.
 
 ---
 # pxGrid account authentication
-pxGrid account can be authenticated by password or certificate.
-
-Password-based authentication requires AccountCreate first to obtain a password, and then perform AccountActivate using the credentials obtained.
+pxGrid account can be authenticated by certificate or password.
 
 Certificate-based authentication requires the use of a certificate that is trusted by ISE. Perform AccountActiviate using the client certificate, fill the Basic Auth header with username only.
 
-Subsequence REST call will use Basic Auth header with "[username]:[password]" for password-based authentication, or "[username]:" for certificated-based authentication.
+Password-based authentication requires AccountCreate first to obtain a password, and then perform AccountActivate using the credentials obtained.
+
+Subsequence REST call will use Basic Auth header with "[username]:" for certificated-based authentication, or "[username]:[password]" for password-based authentication.
 
 
 ### AccountCreate
@@ -233,13 +236,13 @@ Subsequence REST call will use Basic Auth header with "[username]:[password]" fo
 https://<pxgrid-hostname>:8910/pxgrid/control/AccountCreate
 ```
 
-For password-based authentication only. AccountCreate feature is disabled by default and has to be enabled via ISE UI.
+This is for password-based authentication only. AccountCreate feature is disabled by default and has to be enabled via ISE UI.
 
 This REST call does not require authentication.
 
 It creates an account for the node and returns a generated password for subsequence REST calls.
 
-If an account with the same nodeName already exist, an HTTP "409 Conflict" will be returned.
+If the feature is not enabled, an HTTP "503 Service Unavailable" will be returned. If an account with the same nodeName already exist, an HTTP "409 Conflict" will be returned.
 
 ##### Request sample
 ```javascript
