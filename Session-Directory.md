@@ -23,7 +23,7 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 |  |  |  | 
 | restBaseURL | The base URL for REST APIs. This is deprecated from ISE 2.3 and will be removed in the future. Please use restBaseUrl, camelcase even for acronyms | https://[ise-host1]:8910/pxgrid/ise/session |
 
-# Authorizations
+# Operations
 ### still under construction...
 | Service      | Operation    | Description  |
 | ------------ | ------------ | ------------ |
