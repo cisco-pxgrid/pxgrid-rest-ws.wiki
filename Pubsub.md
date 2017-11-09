@@ -1,7 +1,11 @@
 # Service: com.cisco.ise.pubsub
 This provides a WebSocket STOMP pubsub service that is used by many of ISE services.
-STOMP protocol provides abstraction for messaging systems so the backend can easily be replaced by a different system.
+
+[STOMP protocol](https://stomp.github.io/) provides abstraction for messaging systems so the backend can easily be replaced by a different system.
+
 The WebSocket connnection is authenticated the same way as REST calls.
+
+The WebSocket binary mode must be used since STOMP also supports character encoding. Text mode usage will be disconnected by the server.
 
 Subscribers are required to re-subscribe after re-connection.
 
