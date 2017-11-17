@@ -19,7 +19,7 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 | restBaseUrl | The base URL for REST APIs | https://[ise-host1]:8910/pxgrid/ise/session |
 | wsPubsubService | The WebSocket Pubsub service name | com.cisco.ise.pubsub |
 | sessionTopic | Topic for session events | /topic/com.cisco.ise.session |
-| userGroupTopic | Topic for user group events | /topic/com.cisco.ise.session.group |
+| groupTopic | Topic for user group events | /topic/com.cisco.ise.session.group |
 |  |  |  | 
 | restBaseURL | The base URL for REST APIs. This is deprecated from ISE 2.3 and will be removed in the future. Please use restBaseUrl, camelcase even for acronyms | https://[ise-host1]:8910/pxgrid/ise/session |
 
