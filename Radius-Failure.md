@@ -44,6 +44,9 @@ This gets the failure object with the specified `id`.
 
 If not found, HTTP status "204 No content" will be returned.
 
+Note that radius authentication failures can be [suppressed](#radius-failure-suppress),
+so the timestamps being reported may not be the latest events.
+
 ##### Request
     {
       "id": ID of the entry (required)
