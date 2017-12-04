@@ -20,6 +20,9 @@ If `startTimestamp` is not specified, the failures for the last hour is returned
 
 If no failure is found, `failures` attribute will contain an empty array.
 
+Note that radius authentication failures can be [suppressed](#radius-failure-suppress),
+so the timestamps being reported may not be the latest events.
+
 ##### Request
     {
       // Last one hour if not specified
@@ -56,6 +59,9 @@ If not found, HTTP status "204 No content" will be returned.
 # WS STOMP messaging
 
 The topic provides events of Radius failures.
+
+Note that repeated radius authentication failures can be [suppressed](#radius-failure-suppress).
+In other words, repeated failures may not be published.
 
 ### failureTopic
     {
@@ -170,7 +176,10 @@ The topic provides events of Radius failures.
 
 # ISE configuration
 ### Radius failure suppress
-By default, ISE suppress repeated failures in order to protect the system.
-Administrator->System->Settings->Protocols->RADIUS
+By default, ISE suppress repeated failures in order to protect the system. This will also affect the events being stored and published.
+The setting in the UI can be found under Administrator->System->Settings->Protocols->RADIUS.
+
 Here is a screenshot from ISE 2.4 of the default settings.
+
 [[images/radius-failure-suppress.png]]
+
