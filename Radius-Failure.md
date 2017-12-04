@@ -168,3 +168,9 @@ The topic provides events of Radius failures.
        ]
     }
 
+# ISE configuration
+### Radius failure suppress
+By default, ISE suppress repeated failures in order to protect the system.
+Administrator->System->Settings->Protocols->RADIUS
+Here is a screenshot from ISE 2.4 of the default settings.
+[[images/radius-failure-suppress.png]]
