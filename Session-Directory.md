@@ -208,11 +208,11 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
 | ancPolicy | string | The ANC policy applied to this endpoint | 2.4 |
 | mdmMacAddress | string | | 2.4 |
 | mdmOsVersion | string | | 2.4 |
-| mdmRegistrationStatus | string | Registered or Not-Registered | 2.4 |
-| mdmComplianceStatus | string | Compliant or Not-Compliant | 2.4 |
-| mdmDiskEncryptionStatus | string | | 2.4 |
-| mdmJailBroken | string | | 2.4 |
-| mdmPinLocked | string | | 2.4 |
+| mdmRegistered | boolean | | 2.4 |
+| mdmCompliant | boolean | | 2.4 |
+| mdmDiskEncrypted | boolean | | 2.4 |
+| mdmJailBroken | boolean | | 2.4 |
+| mdmPinLocked | boolean | | 2.4 |
 | mdmModel | string | | 2.4 |
 | mdmManufacturer | string | | 2.4 |
 | mdmImei | string | | 2.4 |
@@ -247,10 +247,10 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
   		"timestamp": "2017-06-29T13:22:46.788-07:00",
   		"state": "STARTED",
   		"userName": "user1",
-  		"callingStationId": "00:11:22:33:44:55",
+  		"callingStationId": "33:33:33:33:33:33",
   		"auditSessionId": "101",
   		"ipAddresses": ["1.2.3.4"],
-  		"macAddress": "00:11:22:33:44:55",
+  		"macAddress": "33:33:33:33:33:33",
   		"nasIpAddress": "172.21.170.242",
   		"adNormalizedUser": "user1",
   		"providers": ["None"],
@@ -258,7 +258,21 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
   		"identitySourcePortStart": 0,
   		"identitySourcePortEnd": 0,
   		"identitySourcePortFirst": 0,
-  		"networkDeviceProfileName": "Cisco"
+  		"networkDeviceProfileName": "Cisco",
+      "mdmMacAddress": "33:33:33:33:33:33",
+      "mdmOsVersion": "9.3.5",
+      "mdmRegistered": true,
+      "mdmCompliant": true,
+      "mdmDiskEncrypted": false,
+      "mdmJailBroken": false,
+      "mdmPinLocked": true,
+      "mdmModel": "iPad mini",
+      "mdmManufacturer": "Apple",
+      "mdmImei": "dummy15",
+      "mdmMeid": "dummy16",
+      "mdmUdid": "dummy17",
+      "mdmSerialNumber": "dummy18",
+      "mdmDeviceManager": "sns"
 	  }
     
     "userGroup" object

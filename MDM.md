@@ -119,11 +119,11 @@ If no policy is found, `endpoints` will have an empty array.
 | ------------ | ------------ | ------------  | ------------ |
 | macAddress | string | | 2.4 |
 | osVersion | string | | 2.4 |
-| registrationStatus | string | Registered or Not-Registered | 2.4 |
-| complianceStatus | string | Compliant or Not-Compliant | 2.4 |
-| diskEncryptionStatus | string | | 2.4 |
-| jailBroken | string | | 2.4 |
-| pinLocked | string | | 2.4 |
+| registered | boolean | | 2.4 |
+| compliant | boolean | | 2.4 |
+| diskEncrypted | boolean | | 2.4 |
+| jailBroken | boolean | | 2.4 |
+| pinLocked | boolean | | 2.4 |
 | model | string | | 2.4 |
 | manufacturer | string | | 2.4 |
 | imei | string | | 2.4 |
@@ -138,11 +138,11 @@ If no policy is found, `endpoints` will have an empty array.
     {
     	"endpoints": [{
     		"macAddress": "F8:27:93:C7:4E:9F",
-    		"registrationStatus": "false",
-    		"complianceStatus": "false",
-    		"diskEncryptionStatus": "false",
-    		"jailBroken": "false",
-    		"pinLocked": "false",
+    		"registered": false,
+    		"compliant": false,
+    		"diskEncrypted": false,
+    		"jailBroken": false,
+    		"pinLocked": false,
     		"deviceManager": "sns"
     	}]
     }
