@@ -242,23 +242,22 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
 ##### Samples
 
     "session" object
-    
     {
-  		"timestamp": "2017-06-29T13:22:46.788-07:00",
-  		"state": "STARTED",
-  		"userName": "user1",
-  		"callingStationId": "33:33:33:33:33:33",
-  		"auditSessionId": "101",
-  		"ipAddresses": ["1.2.3.4"],
-  		"macAddress": "33:33:33:33:33:33",
-  		"nasIpAddress": "172.21.170.242",
-  		"adNormalizedUser": "user1",
-  		"providers": ["None"],
-  		"endpointCheckResult": "none",
-  		"identitySourcePortStart": 0,
-  		"identitySourcePortEnd": 0,
-  		"identitySourcePortFirst": 0,
-  		"networkDeviceProfileName": "Cisco",
+      "timestamp": "2017-06-29T13:22:46.788-07:00",
+      "state": "STARTED",
+      "userName": "user1",
+      "callingStationId": "33:33:33:33:33:33",
+      "auditSessionId": "101",
+      "ipAddresses": ["1.2.3.4"],
+      "macAddress": "33:33:33:33:33:33",
+      "nasIpAddress": "172.21.170.242",
+      "adNormalizedUser": "user1",
+      "providers": ["None"],
+      "endpointCheckResult": "none",
+      "identitySourcePortStart": 0,
+      "identitySourcePortEnd": 0,
+      "identitySourcePortFirst": 0,
+      "networkDeviceProfileName": "Cisco",
       "mdmMacAddress": "33:33:33:33:33:33",
       "mdmOsVersion": "9.3.5",
       "mdmRegistered": true,
@@ -273,7 +272,7 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
       "mdmUdid": "dummy17",
       "mdmSerialNumber": "dummy18",
       "mdmDeviceManager": "sns"
-	  }
+    }
     
     "userGroup" object
     {  
