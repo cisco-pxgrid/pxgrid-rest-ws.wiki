@@ -149,6 +149,8 @@ It creates an account for the node and returns a generated password for subseque
 
 If an account with the same nodeName already exist, an HTTP "409 Conflict" will be returned.
 
+Note that HTTP Authorization header must not be used, otherwise pxGrid Controller will try to authenticate.
+
 ##### Request sample
 ```javascript
 {
