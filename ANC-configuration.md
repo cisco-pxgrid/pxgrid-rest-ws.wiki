@@ -81,28 +81,14 @@ If the policy name is already used in an existing policy, HTTP status "409 Confl
 
 ---
 
-### POST [restBaseUrl]/updatePolicy
-
-##### Request
-    {
-      policy object
-    }
-
-##### Reponse
-    {
-      policy object
-    }
-
----
-
-### POST [restBaseUrl]/deletePolicyById
+### POST [restBaseUrl]/deletePolicyByName
 This is no response body for this query.
 If policy is deleted, HTTP status "200" will be returned.
 If policy does not exist, HTTP status "204 No content" will be returned.
 
 ##### Request
     {
-      "id": string (required)
+      "name": string (required)
     }
 
 ##### Reponse
@@ -234,14 +220,12 @@ If operation does not exist, HTTP status "204 No content" will be returned.
 
 | Name         | Type         | Description   | ISE version  |
 | ------------ | ------------ | ------------  | ------------ |
-| id            | string        |               | 2.4 |
-| name          | string        | | 2.4 |
-| actions       | array of action type        | | 2.4 |
+| name          | string      |               | 2.4 |
+| actions       | array of action type |      | 2.4 |
 
 ### "endpoint" object
 | Name         | Type         | Description   | ISE version  |
 | ------------ | ------------ | ------------  | ------------ |
-| id            | string        |               | 2.4 | 
 | policyName    | string        | | 2.4 |
 | macAddress    | string        | | 2.4 |
 
