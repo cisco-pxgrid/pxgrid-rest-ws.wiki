@@ -23,16 +23,6 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 |  |  |  | 
 | restBaseURL | The base URL for REST APIs. This is deprecated from ISE 2.3 and will be removed in the future. Please use restBaseUrl, camelcase even for acronyms | https://[ise-host1]:8910/pxgrid/ise/session |
 
-# Operations
-### still under construction...
-| Service      | Operation    | Description  |
-| ------------ | ------------ | ------------ |
-| com.cisco.ise.session | gets | All get operations |
-| com.cisco.ise.pubsub | publish /topic/com.cisco.ise.session | |
-| com.cisco.ise.pubsub | publish /topic/com.cisco.ise.session.group | |
-| com.cisco.ise.pubsub | subscribe /topic/com.cisco.ise.session | |
-| com.cisco.ise.pubsub | subscribe /topic/com.cisco.ise.session.group | |
-
 ---
 
 # REST APIs

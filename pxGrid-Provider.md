@@ -17,6 +17,7 @@ Accept: application/json
 Authorization: Basic [nodeName]:[password if password-based authentication, otherwise empty string]
 ```
 
+[nodeName] has a limit of 256 characters
 
 Steps required for providing pxGrid supported services:
 
@@ -109,7 +110,7 @@ Otherwise, pxGrid Controller will assume the service is no long available and re
 ```javascript
 {
     "id":"123",
-    "reregisterTimeMillis":"60000"
+    "reregisterTimeMillis":60000
 }
 
 ```
@@ -124,7 +125,7 @@ https://<pxgrid-hostname>:8910/pxgrid/control/ServiceReregister
 ServiceReregister is used to signify that the service is still active.
 This must be periodically triggered according to the `reregisterTimeMillis`
 
-ServiceReregister returns nothing
+ServiceReregister returns nothing.
 
 ##### Request sample
 ```javascript
@@ -146,7 +147,7 @@ ServiceReregister returns nothing
 https://<pxgrid-hostname>:8910/pxgrid/control/ServiceReregister
 ```
 
-ServiceUnregister is used to un-register the service
+ServiceUnregister is used to un-register a service.
 
 ##### Request sample
 ```javascript
