@@ -79,7 +79,6 @@ Otherwise, pxGrid Controller will assume the service is no long available and re
 ```javascript
 {
     "name":"com.cisco.ise.config.anc",
-    "nodeName":"ise-admin-pxgrid-002",
     "properties":
     {
         "restBaseUrl":"https://pxgrid-041.cisco.com:8910/pxgrid/ise/config/anc",

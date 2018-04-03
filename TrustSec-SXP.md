@@ -45,13 +45,13 @@ This is ISE SXP service.
 
 ### "binding" object
 
-| Name          | Type          | Description   |
-| ------------- | ------------- | ------------- |
-| tag | String | |
-| ipPrefix | String | |
-| source | String | |
-| peerSequence | String | |
-| vpn | String | |
+| Name          | Type          | Description   | ISE version   |
+| ------------- | ------------- | ------------- | ------------- |
+| tag | String | | |
+| ipPrefix | String | | |
+| source | String | | |
+| peerSequence | String | | |
+| vpn | String | | 2.3 |
 
 
 
