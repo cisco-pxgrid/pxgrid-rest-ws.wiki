@@ -101,7 +101,7 @@ https://<pxgrid-hostname>:8910/pxgrid/control/AccessSecret
 
 AccessSecret is a unique secret between a Consumer and Provider pair.
 The use of the secret is dictated by the implementation of the Provider.
-In the case of ISE, the secret is used as the pasword of HTTP Basic Auth.
+In the case of ISE, the secret is used as the password of HTTP Basic Auth.
 
 ##### Request sample
 ```javascript
