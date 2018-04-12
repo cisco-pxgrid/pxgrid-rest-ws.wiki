@@ -16,7 +16,7 @@ This is ISE System Health service.
       // All nodes if not present
       "nodeName": string (optional),
       // Last 1 hour if not present
-      "startTime": ISO8601 Datetime (optional)
+      "startTimestamp": ISO8601 Datetime (optional)
     }
 
 ##### Reponse
@@ -35,7 +35,7 @@ This is ISE System Health service.
       // All nodes if not present
       "nodeName": string (optional),
       // Last 1 hour if not present
-      "startTime": ISO8601 Datetime (optional)
+      "startTimestamp": ISO8601 Datetime (optional)
     }
 ##### Reponse
     {
@@ -50,33 +50,29 @@ This is ISE System Health service.
 
 ### "health" object
 
-TODO To be completed...
-
 | Name          | Type          | Description   |
 | ------------- | ------------- | ------------- |
 | timestamp     | ISO8601 Datetime      | The time this record was created in ISE. |
 | serverName    | string | ISE server name where data is recorded |
-| ioWait | number | Percentage of I/O wait for the last 5 minute? |
-| cpuUsage | number | Percentage of CPU usage for the last 5 minute? |
+| ioWait | number | Percentage of I/O wait for the last 5 minute |
+| cpuUsage | number | Percentage of CPU usage for the last 5 minute |
 | memoryUsage | number | Percentage of total memory usage |
 | diskUsageRoot | number | Percentage of disk space usage of root directory |
 | diskUsageOpt | number | Percentage of disk space usage of opt directory |
-| loadAverage | number | The average number of jobs in the run queue for the last minute |
-| networkSent | number | Bytes received since last?? |
-| networkReceived | number | Bytes received since last?? |
+| loadAverage | number | The average number of jobs in the run queue for the last 5 minute |
+| networkSent | number | Bytes received for the last 5 minute |
+| networkReceived | number | Bytes received for the last 5 minute |
 
 
 ### "performance" object
 
-TODO need duration and units!!
-
 | Name          | Type          | Description   |
 | ------------- | ------------- | ------------- |
 | timestamp     | Datetime      | The time this record was created in ISE. |
-| serverName | string | ISE server name where data is recorded |
-| radiusRate | number | Radius transaction per second. e.g. 0.02 |
-| radiusCount | number | Radius requests count. "59". Should this be number of transactions? what is the duration??? |
-| radiusLatency | number | Average latency per request. of duration? Unit? e.g. 2.44 |
+| serverName    | string        | ISE server name where data is recorded |
+| radiusRate    | number        | Average transaction per second since startTimestamp |
+| radiusCount   | number        | Radius requests count since startTimestamp |
+| radiusLatency | number        | Average latency per request in milliseconds since startTimestamp |
 
 
 ##### Sample

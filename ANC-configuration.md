@@ -12,17 +12,6 @@ This is available in ISE 2.4
 
 ---
 
-# Authorization rules
-### still under construction...
-| Service      | Operation    | Description  |
-| ------------ | ------------ | ------------ |
-| com.cisco.ise.config.anc | gets | All get operations |
-| com.cisco.ise.config.anc | sets | All create/update/delete/apply/clear operations |
-| com.cisco.ise.pubsub | publish /topic/com.cisco.ise.config.anc.status |
-| com.cisco.ise.pubsub | subscribe /topic/com.cisco.ise.config.anc.status |
-
----
-
 # Policy REST APIs
 
 These are the set of APIs to manipulate ANC policies, which can be then applied to endpoints.
