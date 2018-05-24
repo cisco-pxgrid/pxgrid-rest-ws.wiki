@@ -72,4 +72,5 @@ The followings are detailed reference guides for each service:
 - [Profiler configuration](Profiler-configuration)
 - [ANC configuration](ANC-configuration)
 - [MDM](MDM)
+- [Endpoint Asset (pxGrid Context-In)](Endpoint-Asset)
 - [Pubsub](Pubsub)
