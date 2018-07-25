@@ -130,7 +130,9 @@ If endpoint does not exist, HTTP status "204 No content" will be returned.
 
 
 ### POST [restBaseUrl]/applyEndpointByIpAddress
-Apply a policy to the endpoint using IP Address
+Apply a policy to the endpoint using IP Address.
+If endpoint already has existing policy applied, the return status will be FAILURE with reason "mac address is already associated with this policy"
+If endpoint does not exist, the return status will be FAILURE with reason "Session lookup failure"
 
 ##### Request
     {
@@ -145,7 +147,8 @@ Apply a policy to the endpoint using IP Address
 
 
 ### POST [restBaseUrl]/applyEndpointByMacAddress
-Apply a policy to the endpoint using MAC Address
+Apply a policy to the endpoint using MAC Address.
+If endpoint already has existing policy applied, the return status will be FAILURE with reason "mac address is already associated with this policy"
 
 ##### Request
     {
@@ -158,7 +161,26 @@ Apply a policy to the endpoint using MAC Address
       status object
     }
 
+### POST [restBaseUrl]/clearEndpointByIpAddress
+Clear a policy to the endpoint using IP Address.
+If endpoint does not have an existing policy applied, the return status will be FAILURE with reason "mac address is not associated with a policy"
+If endpoint does not exist,the return status will be FAILURE with reason "Session lookup failure"
+
+##### Request
+    {
+      "policyName": string (required),
+      "ipAddress": string (required)
+    }
+
+##### Reponse
+    {
+      status object
+    }
+    
 ### POST [restBaseUrl]/clearEndpointByMacAddress
+Apply a policy to the endpoint using MAC Address
+If endpoint does not have an existing policy applied, the return status will be FAILURE with reason "mac address is not associated with a policy"
+
 ##### Request
     {
       "policyName": string (required),
