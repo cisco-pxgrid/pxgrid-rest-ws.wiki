@@ -17,7 +17,7 @@ Subscribers are required to re-subscribe after re-connection.
 # High Availability
 Multiple `wsUrl` can be returned for providing high availability. All of them provide the same functionality. A client should try each until one of the `wsUrl` connects. The recommended connection timeout is 30 seconds.
 
-If none of the nodes work, it is recommended to retry at least 60 seconds later.
+If none of the nodes work, it is recommended to retry at least 60 seconds later by using pxGrid ServiceLookup again to obtain the up-to-date list of `wsUrl`.
 
 # Timeouts and limits
 To protect the messaging system, ISE WS Pubsub service has these soft limits:
