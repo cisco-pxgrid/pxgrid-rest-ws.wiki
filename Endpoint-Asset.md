@@ -79,16 +79,16 @@ where ISE Profiler component acts as a subscriber to collect
         "assetDeviceType": "EtherNet IP Node",
         "assetCustomAttributes": [
           {
-      		"value": "3",
-      		"key": "indattr2"
+            "value": "3",
+            "key": "indattr2"
           },
           {
-          	"value": "Root",
-          	"key": "assetGroup"
+            "value": "Root",
+            "key": "assetGroup"
           },
           {
-          	"value": "1",
-          	"key": "indattr3"
+            "value": "1",
+            "key": "indattr3"
           }
         ],
         "assetConnectedLinks": [
