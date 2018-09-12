@@ -66,35 +66,43 @@ where ISE Profiler component acts as a subscriber to collect
 
 ##### samples
     {
-      "assetId": "260",
-      "assetName": "Abjergaryn - 47",
-    	"assetHwRevision": "5.6",
-    	"assetProtocol": "CIP",
-    	"assetVendor": "Cisco Systems",
-    	"assetSwRevision": "4.6",
-    	"assetProductId": "IE2000",
-    	"assetSerialNumber": "1212121213243",
-    	"assetMacAddress": "48:b2:d0:63:d1:32",
-    	"assetIpAddress": "56.56.217.16",
-    	"assetDeviceType": "EtherNet IP Node",
-      "assetCustomAttributes": [{
-    		"value": "3",
-    		"key": "indattr2"
-    	}, {
-    		"value": "Root",
-    		"key": "assetGroup"
-    	}, {
-    		"value": "1",
-    		"key": "indattr3"
-    	}],
-      "assetConnectedLinks": [{
-    		"value": "3",
-    		"key": "indattr2"
-    	}, {
-    		"value": "Root",
-    		"key": "assetGroup"
-    	}, {
-    		"value": "1",
-    		"key": "indattr3"
-    	}]
+        "assetId": "260",
+        "assetName": "Abjergaryn - 47",
+        "assetHwRevision": "5.6",
+        "assetProtocol": "CIP",
+        "assetVendor": "Cisco Systems",
+        "assetSwRevision": "4.6",
+        "assetProductId": "IE2000",
+        "assetSerialNumber": "1212121213243",
+        "assetMacAddress": "48:b2:d0:63:d1:32",
+        "assetIpAddress": "56.56.217.16",
+        "assetDeviceType": "EtherNet IP Node",
+        "assetCustomAttributes": [
+          {
+      		"value": "3",
+      		"key": "indattr2"
+          },
+          {
+          	"value": "Root",
+          	"key": "assetGroup"
+          },
+          {
+          	"value": "1",
+          	"key": "indattr3"
+          }
+        ],
+        "assetConnectedLinks": [
+          {
+          	"value": "3",
+          	"key": "indattr2"
+          },
+          {
+          	"value": "Root",
+          	"key": "assetGroup"
+          },
+          {
+          	"value": "1",
+          	"key": "indattr3"
+          }
+        ]
     }
