@@ -17,13 +17,13 @@ Accept: application/json
 Authorization: Basic [nodeName]:[password if password-based authentication, otherwise empty string]
 ```
 
-[nodeName] has a limit of 256 characters
+[nodeName] has a limit of 50 characters. It can contains alphanumberics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
 
 Steps required before accessing pxGrid supported services:
 
 | | Name | Description |
 | --- | ---- | ----------- |
-| 1 | AccountActivation | Activate once at consumer startup |
+| 1 | AccountActivate | Activate once at consumer startup |
 | 2 | ServiceLookup | Get properties like URLs, topic... etc |
 | 3 | AccessSecret | Get unique secret between 2 nodes |
 
@@ -35,7 +35,9 @@ https://<pxgrid-hostname>:8910/pxgrid/control/AccountActivate
 ```
 
 Consumer must activate the account before proceeding to other APIs.
-The 'accountState' in the response can be PENDING, DISABLED or ENABLED.
+The request can contain an optional `description` which is a string (max 50 characters. Alphanumberics, spaces, underscores(_), dashes(-) and periods(.)).
+
+The `accountState` in the response can be PENDING, DISABLED or ENABLED.
 ISE UI will display the new account in PENDING state for administrator to approve.
 
 For PENDING state, the recommended wait time for retrying AccountActivate is at least 60 seconds.
@@ -76,6 +78,7 @@ If service is not available, the ['services'] will be an empty array.
     "name":"com.cisco.ise.pubsub"
 }
 ```
+
 ##### Response sample
 ```javascript
 {
@@ -145,9 +148,10 @@ For password-based authentication only. AccountCreate feature is disabled by def
 
 This REST call does not require authentication.
 
-It creates an account for the node and returns a generated password for subsequence REST calls.
+It creates an account with `nodeName` and returns a generated password for subsequence REST calls.
+[nodeName] has a limit of 50 characters. It can contains alphanumberics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
 
-If an account with the same nodeName already exist, an HTTP "409 Conflict" will be returned.
+If an account with the same `nodeName` already exist, an HTTP "409 Conflict" will be returned.
 
 Note that HTTP Authorization header must not be used, otherwise pxGrid Controller will try to authenticate.
 

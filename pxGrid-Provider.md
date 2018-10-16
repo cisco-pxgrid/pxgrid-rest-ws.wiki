@@ -17,13 +17,13 @@ Accept: application/json
 Authorization: Basic [nodeName]:[password if password-based authentication, otherwise empty string]
 ```
 
-[nodeName] has a limit of 256 characters
+[nodeName] has a limit of 50 characters. It can contains alphanumberics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
 
 Steps required for providing pxGrid supported services:
 
 | | Name | Description |
 | --- | ---- | ----------- |
-| 1 | AccountActivation | Activate once at provider startup |
+| 1 | AccountActivate | Activate once at provider startup |
 | 2 | ServiceRegister/ServiceReregister/ServiceUnregister |  |
 | 3 | AccessSecret | Get unique secret between 2 nodes |
 | 4 | Authorization | If required, this is used to check authorization |
@@ -43,19 +43,16 @@ For PENDING state, the recommended wait time for retrying AccountActivate is at 
 For DISABLED state, the recommended wait time for retrying AccountActivate is at least 5 minutes.
 Once ENABLED state is responded, the consumer can continue to use other APIs.
 
-##### Request sample
-```javascript
+##### Request
 {
-    "description":"MyApp 1.0"
+    "description": string (max 60 characters. Alphanumberics, spaces, underscores(_), dashes(-) and periods(.))
 }
-```
-##### Response sample
-```javascript
+
+##### Response
 {
-    "accountState":"PENDING",
-    "version":"2.0.0.2"
+    "accountState": string (PENDING,DISABLE or ENABLED)
+    "version": string (e.g "2.0.2.1")
 }
-```
 
 ---
  
@@ -64,16 +61,24 @@ Once ENABLED state is responded, the consumer can continue to use other APIs.
 https://<pxgrid-hostname>:8910/pxgrid/control/ServiceRegister
 ```
 
-ServiceRegister is used to register a service with its `properties` and `operations`.
-`properties` will be sent to the consumers who is looking up for the service.
+ServiceRegister is used to register a service `name` with its `properties` and `operations`.
 
-`operations` are services and operations this provider will used for `Authorization` API. This lets the pxGrid controller knows the possible combinations of services and operations, in which can be used to setup rules.
+`name` is a string (alphanumberics and periods(.) of max 50 characters)
+
+`properties` will be sent to the consumers who is looking up for the service. It is an array of `name` and `value` pairs.
+`name` is a string (alphanumberics of max 50 characters).
+`value` is a string (max 100 characters).
+
+`operations` are array of `service` and `operation` pairs this provider will used for Authorization API. This lets the pxGrid controller knows the possible combinations of services and operations, in which can be used to setup rules.
+`service` is a string (alphanumberics and periods(.) of max 50 characters).
+`operation` is a string (alphanumberics of max 50 characters).
 
 ServiceRegister returns `id` and a `reregisterTimeMillis`.
 `id` is used for subsequence `ServiceReregister` and `ServiceUnregister` commands.
 
 `reregisterTimeMillis` is the time in milliseconds that this service must re-register in order to keep the service alive.
 Otherwise, pxGrid Controller will assume the service is no long available and remove the entry.
+
 
 ##### Request sample
 ```javascript
@@ -240,9 +245,10 @@ This is for password-based authentication only. AccountCreate feature is disable
 
 This REST call does not require authentication.
 
-It creates an account for the node and returns a generated password for subsequence REST calls.
+It creates an account with `nodeName` and returns a generated password for subsequence REST calls.
+[nodeName] has a limit of 50 characters. It can contains alphanumberics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
 
-If the feature is not enabled, an HTTP "503 Service Unavailable" will be returned. If an account with the same nodeName already exist, an HTTP "409 Conflict" will be returned.
+If the feature is not enabled, an HTTP "503 Service Unavailable" will be returned. If an account with the same `nodeName` already exist, an HTTP "409 Conflict" will be returned.
 
 ##### Request sample
 ```javascript
