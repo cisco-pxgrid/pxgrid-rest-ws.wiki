@@ -12,7 +12,7 @@ This is ISE Profiler configuration
 
 # REST APIs
 
-### POST [restBaseUrl]/config/getProfiles
+### POST [restBaseUrl]/getProfiles
 ##### Request
     {      
     }
