@@ -86,9 +86,6 @@ In other words, repeated failures may not be published.
 | failureReason | string        | The reason for the authentication failure |
 | userName      | string        | |
 | serverName    | string | ISE server name where failure occured |
-| authenticationProtocol | string | |
-| deviceType    | string | |
-| location      | string | |
 | callingStationId | string | Radius Calling-Station-ID |
 | auditSessionId | string | |
 | nasIpAddress  | string | |
@@ -112,10 +109,10 @@ In other words, repeated failures may not be published.
 | postureStatus | string | |
 | ctsSecurityGroup | string | |
 | response | string | |
-| responseTime | number | |
+| responseTime | integer | Time taken to response in millisecond |
 | executionSteps | string | |
 | credentialCheck | string | |
-| endpointMatchedProfile | string | |
+| endpointProfile | string | |
 | mdmServerName | string | |
 | policySetName | string | |
 | authorizationRule | string | |
