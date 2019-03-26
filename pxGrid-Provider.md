@@ -17,7 +17,7 @@ Accept: application/json
 Authorization: Basic [nodeName]:[password if password-based authentication, otherwise empty string]
 ```
 
-[nodeName] has a limit of 50 characters. It can contains alphanumberics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
+[nodeName] has a limit of 50 characters. It can contains alphanumerics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
 
 Steps required for providing pxGrid supported services:
 
@@ -45,7 +45,7 @@ Once ENABLED state is responded, the consumer can continue to use other APIs.
 
 ##### Request
 {
-    "description": string (max 60 characters. Alphanumberics, spaces, underscores(_), dashes(-) and periods(.))
+    "description": string (max 50 characters. Alphanumerics, spaces, underscores(_), comma(,), dashes(-) and periods(.))
 }
 
 ##### Response
@@ -63,15 +63,15 @@ https://<pxgrid-hostname>:8910/pxgrid/control/ServiceRegister
 
 ServiceRegister is used to register a service `name` with its `properties` and `operations`.
 
-`name` is a string (alphanumberics and periods(.) of max 50 characters)
+`name` is a string (alphanumerics and periods(.) of max 50 characters)
 
 `properties` will be sent to the consumers who is looking up for the service. It is an array of `name` and `value` pairs.
-`name` is a string (alphanumberics of max 50 characters).
+`name` is a string (alphanumerics of max 50 characters).
 `value` is a string (max 100 characters).
 
 `operations` are array of `service` and `operation` pairs this provider will used for Authorization API. This lets the pxGrid controller knows the possible combinations of services and operations, in which can be used to setup rules.
-`service` is a string (alphanumberics and periods(.) of max 50 characters).
-`operation` is a string (alphanumberics of max 50 characters).
+`service` is a string (alphanumerics and periods(.) of max 50 characters).
+`operation` is a string (alphanumerics of max 50 characters).
 
 ServiceRegister returns `id` and a `reregisterTimeMillis`.
 `id` is used for subsequence `ServiceReregister` and `ServiceUnregister` commands.
@@ -246,7 +246,7 @@ This is for password-based authentication only. AccountCreate feature is disable
 This REST call does not require authentication.
 
 It creates an account with `nodeName` and returns a generated password for subsequence REST calls.
-[nodeName] has a limit of 50 characters. It can contains alphanumberics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
+[nodeName] has a limit of 50 characters. It can contains alphanumerics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
 
 If the feature is not enabled, an HTTP "503 Service Unavailable" will be returned. If an account with the same `nodeName` already exist, an HTTP "409 Conflict" will be returned.
 

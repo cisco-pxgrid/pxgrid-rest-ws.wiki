@@ -17,7 +17,7 @@ Accept: application/json
 Authorization: Basic [nodeName]:[password if password-based authentication, otherwise empty string]
 ```
 
-[nodeName] has a limit of 50 characters. It can contains alphanumberics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
+[nodeName] has a limit of 50 characters. It can contains alphanumerics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
 
 Steps required before accessing pxGrid supported services:
 
@@ -35,7 +35,7 @@ https://<pxgrid-hostname>:8910/pxgrid/control/AccountActivate
 ```
 
 Consumer must activate the account before proceeding to other APIs.
-The request can contain an optional `description` which is a string (max 50 characters. Alphanumberics, spaces, underscores(_), dashes(-) and periods(.)).
+The request can contain an optional `description` which is a string (max 50 characters. Alphanumerics, spaces, underscores(_), comma(,), dashes(-) and periods(.)).
 
 The `accountState` in the response can be PENDING, DISABLED or ENABLED.
 ISE UI will display the new account in PENDING state for administrator to approve.
@@ -149,7 +149,7 @@ For password-based authentication only. AccountCreate feature is disabled by def
 This REST call does not require authentication.
 
 It creates an account with `nodeName` and returns a generated password for subsequence REST calls.
-[nodeName] has a limit of 50 characters. It can contains alphanumberics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
+[nodeName] has a limit of 50 characters. It can contains alphanumerics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
 
 If an account with the same `nodeName` already exist, an HTTP "409 Conflict" will be returned.
 
