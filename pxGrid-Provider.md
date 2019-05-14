@@ -49,13 +49,14 @@ Once ENABLED state is responded, the consumer can continue to use other APIs.
 }
 
 ##### Response
+
 {
     "accountState": string (PENDING,DISABLE or ENABLED)
     "version": string (e.g "2.0.2.1")
 }
 
 ---
- 
+
 ### ServiceRegister
 ```
 https://<pxgrid-hostname>:8910/pxgrid/control/ServiceRegister
@@ -78,7 +79,6 @@ ServiceRegister returns `id` and a `reregisterTimeMillis`.
 
 `reregisterTimeMillis` is the time in milliseconds that this service must re-register in order to keep the service alive.
 Otherwise, pxGrid Controller will assume the service is no long available and remove the entry.
-
 
 ##### Request sample
 ```javascript
@@ -110,6 +110,7 @@ Otherwise, pxGrid Controller will assume the service is no long available and re
     ]
 }
 ```
+
 ##### Response sample
 ```javascript
 {
@@ -132,6 +133,7 @@ This must be periodically triggered according to the `reregisterTimeMillis`
 ServiceReregister returns nothing.
 
 ##### Request sample
+
 ```javascript
 {
     "id":"123"
@@ -205,8 +207,8 @@ The response `authorization` can be either `PERMIT` or `DENY`.
 ```javascript
 {
     "requestNodeName":"node1",
-	  "serviceName":"com.cisco.ise.config.anc",
-	  "serviceOperation":"gets"
+    "serviceName":"com.cisco.ise.config.anc",
+    "serviceOperation":"gets"
 }
 ```
 
@@ -256,6 +258,7 @@ If the feature is not enabled, an HTTP "503 Service Unavailable" will be returne
     "nodeName":"MyName01"
 }
 ```
+
 ##### Response sample
 ```javascript
 {
