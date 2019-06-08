@@ -47,10 +47,10 @@ This is ISE SXP service.
 
 | Name          | Type          | Description   | ISE version   |
 | ------------- | ------------- | ------------- | ------------- |
-| tag | String | | |
-| ipPrefix | String | | |
-| source | String | | |
-| peerSequence | String | | |
+| tag | String | | 2.3 |
+| ipPrefix | String | | 2.3 |
+| source | String | | 2.3 |
+| peerSequence | String | | 2.3 |
 | vpn | String | | 2.3 |
 
 
