@@ -1,10 +1,11 @@
 # Service: com.cisco.ise.radius
+
 This service provides information about Radius protocol. [RFC2865](https://tools.ietf.org/html/rfc2865)
 
-
 # Service properties
+
 | Name          | Description   | Example       |
-| ------------- | ------------- | ------------- | 
+| ------------- | ------------- | ------------- |
 | restBaseUrl | | https://ise-host1:8910/pxgrid/ise/radius |
 | wsPubsubService | | com.cisco.ise.pubsub |
 | failureTopic | | /topic/com.cisco.ise.radius.failure |
@@ -18,9 +19,11 @@ This service provides information about Radius protocol. [RFC2865](https://tools
 This gets the Radius authentication failures since `startTimestamp`
 If `startTimestamp` is not specified, the failures for the last hour is returned.
 
+The failures included are ISE syslog message codes 5400 to 5499 that are listed [here](https://www.cisco.com/c/en/us/td/docs/security/ise/2-6/Cisco_ISE_Syslogs/Cisco_ISE_Syslogs/Cisco_ISE_Syslogs_chapter_01.html#id_86431)
+
 If no failure is found, `failures` attribute will contain an empty array.
 
-Note that radius authentication failures can be [suppressed](#radius-failure-suppress),
+Note that radius authentication failures can be [suppressed](#radius-failure-suppress-repeated),
 so the timestamps being reported may not be the latest events.
 
 ##### Request
@@ -175,7 +178,9 @@ In other words, repeated failures may not be published.
     }
 
 # ISE configuration
-### Radius failure suppress
+
+### Radius failure suppress repeated
+
 By default, ISE suppress repeated failures in order to protect the system. This will also affect the events being stored and published.
 The setting in the UI can be found under Administrator->System->Settings->Protocols->RADIUS.
 
