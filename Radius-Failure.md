@@ -47,7 +47,7 @@ This gets the failure object with the specified `id`.
 
 If not found, HTTP status "204 No content" will be returned.
 
-Note that radius authentication failures can be [suppressed](#radius-failure-suppress),
+Note that radius authentication failures can be [suppressed](#radius-failure-suppress-repeated),
 so the timestamps being reported may not be the latest events.
 
 ##### Request
@@ -66,7 +66,7 @@ so the timestamps being reported may not be the latest events.
 
 The topic provides events of Radius failures.
 
-Note that repeated radius authentication failures can be [suppressed](#radius-failure-suppress).
+Note that repeated radius authentication failures can be [suppressed](#radius-failure-suppress-repeated).
 In other words, repeated failures may not be published.
 
 ### failureTopic
