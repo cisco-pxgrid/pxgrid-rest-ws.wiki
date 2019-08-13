@@ -2,12 +2,12 @@
 
 pxGrid nodes connect to pxGrid Controller to perform control operations that facilitates communications between consumer nodes and provider nodes.
 
-This guide discuss REST APIs use by consumer nodes.
+This guide discuss HTTP APIs use by consumer nodes.
 
 
-# pxGrid Control REST APIs
+# pxGrid Control HTTP APIs
 
-The REST APIs are all POST methods using JSON:
+The HTTP APIs are all POST methods using JSON:
 
 ```
 Request URL: https://<pxgrid-hostname>:8910/pxgrid/control/[method]
@@ -124,7 +124,7 @@ In the case of ISE, the secret is used as the password of HTTP Basic Auth.
 
 # pxGrid high availability
 
-Multiple pxGrid nodes can be enabled in ISE to provide high availability. All the pxGrid nodes provide the same functionality. A client should be configured with the IP addresses to all and make the REST call until one of the nodes works.
+Multiple pxGrid nodes can be enabled in ISE to provide high availability. All the pxGrid nodes provide the same functionality. A client should be configured with the IP addresses to all and make the call until one of the nodes works.
 
 If none of the nodes work, it is recommended to retry at least 60 seconds later.
 
@@ -136,7 +136,7 @@ Password-based authentication requires AccountCreate first to obtain a password,
 
 Certificate-based authentication requires the use of a certificate that is trusted by ISE. Perform AccountActiviate using the client certificate, fill the Basic Auth header with username only.
 
-Subsequence REST call will use Basic Auth header with "[username]:[password]" for password-based authentication, or "[username]:" for certificated-based authentication.
+Subsequence call will use Basic Auth header with "[username]:[password]" for password-based authentication, or "[username]:" for certificated-based authentication.
 
 
 ### AccountCreate
@@ -146,9 +146,9 @@ https://<pxgrid-hostname>:8910/pxgrid/control/AccountCreate
 
 For password-based authentication only. AccountCreate feature is disabled by default and has to be enabled via ISE UI.
 
-This REST call does not require authentication.
+This call does not require authentication.
 
-It creates an account with `nodeName` and returns a generated password for subsequence REST calls.
+It creates an account with `nodeName` and returns a generated password for subsequence calls.
 [nodeName] has a limit of 50 characters. It can contains alphanumerics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
 
 If an account with the same `nodeName` already exist, an HTTP "409 Conflict" will be returned.
