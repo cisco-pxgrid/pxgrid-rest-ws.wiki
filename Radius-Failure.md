@@ -12,7 +12,7 @@ This service provides information about Radius protocol. [RFC2865](https://tools
 
 ---
 
-# REST APIs
+# HTTP APIs
 
 ### POST [restBaseUrl]/getFailures
 

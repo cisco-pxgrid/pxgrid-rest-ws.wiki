@@ -11,7 +11,7 @@ This provides the configuration for TrustSec.
 
 ---
 
-# REST APIs
+# HTTP APIs
 
 ### POST [restBaseUrl]/getSecurityGroups
 

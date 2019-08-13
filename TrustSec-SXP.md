@@ -8,7 +8,7 @@ This is ISE SXP service.
 | wsPubsubService | | com.cisco.ise.pubsub |
 | bindingTopic | | /topic/com.cisco.ise.sxp.binding |
 ---
-# REST APIs
+# HTTP APIs
 
 ### POST [restBaseUrl]/getBindings
 

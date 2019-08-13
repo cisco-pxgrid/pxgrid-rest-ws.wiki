@@ -7,7 +7,7 @@ This is ISE System Health service.
 | restBaseUrl | | https://ise-host1:8910/pxgrid/ise/system |
 
 ---
-# REST APIs
+# HTTP APIs
 
 ### POST [restBaseUrl]/getHealths
 

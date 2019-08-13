@@ -12,7 +12,7 @@ This is available in ISE 2.4
 
 ---
 
-# Policy REST APIs
+# Policy APIs
 
 These are the set of APIs to manipulate ANC policies, which can be then applied to endpoints.
 
@@ -85,9 +85,9 @@ If policy does not exist, HTTP status "204 No content" will be returned.
 
 ---
 
-# Endpoint REST APIs
+# Endpoint APIs
 
-The Endpoint REST APIs provides the ability to assign policies to endpoints.
+The Endpoint APIs provides the ability to assign policies to endpoints.
 The terms "apply/clear" are used. They do more than just "create/delete". They look up endpoints and trigger Radius Disconnect if active.
 Since Radius Disconnect involves remote calls and retries, the activity may take a while.
 Thus, "apply/clear" endpoint calls are asynchronous.
