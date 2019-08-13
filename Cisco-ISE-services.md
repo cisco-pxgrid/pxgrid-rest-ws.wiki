@@ -1,16 +1,16 @@
 # Cisco ISE services with pxGrid support
 
-Cisco ISE provides services via REST and WebSocket with pxGrid support.
-Unless otherwise noted, REST and WebSocket support starts from ISE 2.3
+Cisco ISE provides services via HTTP APIs and WebSocket with pxGrid support.
+Unless otherwise noted, HTTP APIs and WebSocket support starts from ISE 2.3
 
-##### REST APIs
+##### HTTP APIs
 
-For consistency, all REST APIs use POST method. For JSON requests, even when there is no attributes,
+For consistency, all HTTP APIs use POST method. For JSON requests, even when there is no attributes,
 an empty JSON structure must be used. HTTP status code 204 signifies item not found.
 
 ##### WebSocket Pubsub service
 
-The use of WebSocket is to compliment REST with a push mechanism.
+The use of WebSocket is to compliment HTTP APIs with a push mechanism.
 The WebSocket connection of Cisco ISE implements a Pubsub messaging system,
 where [STOMP](https://stomp.github.io/) is being used as the messaging protocol.
 
