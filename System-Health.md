@@ -70,9 +70,9 @@ This is ISE System Health service.
 | ------------- | ------------- | ------------- |
 | timestamp     | Datetime      | The time this record was created in ISE. |
 | serverName    | string        | ISE server name where data is recorded |
-| radiusRate    | number        | Average transaction per second since startTimestamp |
-| radiusCount   | number        | Radius requests count since startTimestamp |
-| radiusLatency | number        | Average latency per request in milliseconds since startTimestamp |
+| radiusRate    | number        | Average transactions per second of Radius requests (success and failed) since startTimestamp |
+| radiusCount   | number        | Total Radius requests count (success and failed) since startTimestamp |
+| radiusLatency | number        | Average latency for all Radius requests in milliseconds (passed and failed attempts) since startTimestamp |
 
 
 ##### Sample
