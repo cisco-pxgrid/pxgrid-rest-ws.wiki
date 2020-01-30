@@ -168,7 +168,6 @@ If endpoint does not exist,the return status will be FAILURE with reason "Sessio
 
 ##### Request
     {
-      "policyName": string (required),
       "ipAddress": string (required)
     }
 
@@ -183,7 +182,6 @@ If endpoint does not have an existing policy applied, the return status will be 
 
 ##### Request
     {
-      "policyName": string (required),
       "macAddress": string (required)
     }
 
