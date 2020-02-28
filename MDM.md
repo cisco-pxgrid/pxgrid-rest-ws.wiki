@@ -10,7 +10,7 @@ This is available in ISE 2.4
 | wsPubsubService | | com.cisco.ise.pubsub |
 | endpointTopic | | /topic/com.cisco.ise.mdm.endpoint |
 |  |  |  | 
-| restBaseURL | The base URL for APIs. This is deprecated from ISE 2.4 and will be removed in the future. Please use restBaseUrl, camelcase even for acronyms | https://[ise-host1]:8910/pxgrid/mdm/bd |
+| ~~restBaseURL~~ | **Deprecated** This is deprecated from ISE 2.3 and will be removed in the future. Please use restBaseUrl, camelcase even for acronyms | https://[ise-host1]:8910/pxgrid/mdm/bd |
 
 ---
 
