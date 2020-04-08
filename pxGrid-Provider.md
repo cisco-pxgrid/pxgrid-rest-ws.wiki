@@ -17,7 +17,7 @@ Accept: application/json
 Authorization: Basic [nodeName]:[password if password-based authentication, otherwise empty string]
 ```
 
-[nodeName] has a limit of 50 characters. It can contains alphanumerics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
+[nodeName] has a limit of 100 characters. It can contains alphanumerics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
 
 Steps required for providing pxGrid supported services:
 
@@ -248,7 +248,7 @@ This is for password-based authentication only. AccountCreate feature is disable
 This call does not require authentication.
 
 It creates an account with `nodeName` and returns a generated password for subsequence calls.
-[nodeName] has a limit of 50 characters. It can contains alphanumerics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
+[nodeName] has a limit of 100 characters. It can contains alphanumerics (a-z, 0-9), dashes (-), underscores (_), and periods (.). It is case-insensitive.
 
 If the feature is not enabled, an HTTP "503 Service Unavailable" will be returned. If an account with the same `nodeName` already exist, an HTTP "409 Conflict" will be returned.
 
