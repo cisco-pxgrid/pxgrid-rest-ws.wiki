@@ -168,6 +168,7 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
 | nasPortId | String | | 2.3 |
 | nasPortType | String | | 2.3 |
 | nasIdentifier | String | | 2.3 |
+| selectedAuthzProfiles | String | | 3.0 |
 | postureStatus | String | Posture status of the endpoint. Such as running, complete...etc | 2.3 |
 | endpointProfile | String | | 2.3 |
 | endpointOperatingSystem | String | | 2.3 |
