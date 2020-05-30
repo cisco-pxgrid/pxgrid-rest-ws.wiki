@@ -182,7 +182,9 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
 | adHostResolvedIdentities | String | | 2.3 |
 | adHostResolvedDns | String | | 2.3 |
 | adUserSamAccountName | String | | 2.7 |
+| adHostSamAccountName | String | | 2.7 |
 | adUserQualifiedName | String | | 2.7 |
+| adHostQualifiedName | String | | 2.7 |
 | providers | Arrays of string | Providers of this session information: <ul><li>WMI</li><li>Agent</li><li> Syslog</li><li>Rest</li><li>Span</li><li>DHCP</li><li>EndPoint</li> | 2.3 |
 | endpointCheckResult | String | | 2.3 |
 | endpointCheckTime | Datetime | | 2.3 |
