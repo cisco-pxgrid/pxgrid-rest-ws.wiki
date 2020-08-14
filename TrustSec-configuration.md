@@ -3,11 +3,12 @@
 This provides the configuration for TrustSec.
 
 # Service properties
-| Name          | Description   | Example       |
-| ------------- | ------------- | ------------- | 
-| restBaseUrl | | https://ise-host1:8910/pxgrid/ise/config/trustsec |
-| wsPubsubService | | com.cisco.ise.pubsub |
-| securityGroupTopic | | /topic/com.cisco.ise.config.trustsec.security.group |
+| Name          | Description   | Example       | ISE version   |
+| ------------- | ------------- | ------------- | ------------- |
+| restBaseUrl | | https://ise-host1:8910/pxgrid/ise/config/trustsec | 2.4 |
+| wsPubsubService | | com.cisco.ise.pubsub | 2.4 |
+| securityGroupTopic | | /topic/com.cisco.ise.config.trustsec.security.group | 2.4 |
+| securityGroupAclTopic | | /topic/com.cisco.ise.config.trustsec.security.group.acl | 2.4p13 2.6p9 2.7 |
 
 ---
 
@@ -110,6 +111,14 @@ This topic provides events of security group configuration changes.
       "securityGroup": securityGroup object      
     }
 
+### securityGroupAclTopic
+
+This topic provides events of security group configuration changes.
+
+    {
+      "operation": operation type,
+      "securityGroupAcl": securityGroupAcl object      
+    }
 ---
 
 # Objects
@@ -133,14 +142,15 @@ This topic provides events of security group configuration changes.
 
 ### "securityGroupAcl" object
 
-| Name          | Type          | Description   |
-| ------------- | ------------- | ------------- |
-| id | String | SGACL ID |
-| name | String | |
-| description | String | |
-| ipVersion | String | IPV4 or IPV6 |
-| acl | String | |
-| generationId | String | |
+| Name          | Type          | Description   | ISE version   |
+| ------------- | ------------- | ------------- | ------------- |
+| id | String | SGACL ID | 2.4 |
+| isDeleted | Boolean | Signifies entry has been deleted | 2.4p13 2.6p9 2.7 |
+| name | String | | 2.4 |
+| description | String | | 2.4 |
+| ipVersion | String | IPV4 or IPV6 | 2.4 |
+| acl | String | | 2.4 |
+| generationId | String | | 2.4 |
 
 ---
 
