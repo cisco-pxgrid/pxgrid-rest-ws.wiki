@@ -161,21 +161,6 @@ If endpoint already has existing policy applied, the return status will be FAILU
       status object
     }
 
-### POST [restBaseUrl]/clearEndpointByIpAddress
-Clear a policy to the endpoint using IP Address.
-If endpoint does not have an existing policy applied, the return status will be FAILURE with reason "mac address is not associated with a policy".
-If endpoint does not exist,the return status will be FAILURE with reason "Session lookup failure"
-
-##### Request
-    {
-      "ipAddress": string (required)
-    }
-
-##### Reponse
-    {
-      status object
-    }
-    
 ### POST [restBaseUrl]/clearEndpointByMacAddress
 Apply a policy to the endpoint using MAC Address
 If endpoint does not have an existing policy applied, the return status will be FAILURE with reason "mac address is not associated with a policy".
