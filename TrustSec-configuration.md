@@ -107,6 +107,7 @@ If no egress matrix is found, `egressMatrices` will have an empty array.
 This topic provides events of security group configuration changes.
 
     {
+      "sequence": integer sequence number for loss detection (since ISE 3.0)
       "operation": operation type,
       "securityGroup": securityGroup object      
     }
