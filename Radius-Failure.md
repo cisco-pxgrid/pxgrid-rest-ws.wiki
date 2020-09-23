@@ -71,6 +71,7 @@ In other words, repeated failures may not be published.
 
 ### failureTopic
     {
+      "sequence": integer sequence number for loss detection (since ISE 3.0)
       "failures": [ 
         array of failure objects
       ]
