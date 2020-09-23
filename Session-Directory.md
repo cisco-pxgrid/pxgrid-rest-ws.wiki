@@ -29,7 +29,7 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 
 ### POST [restBaseUrl]/getSessions
 
-The is used to get all sessions. A `startTimestamp` can be optionally used in the request to get sessions newer than the timestamp.
+This is used to get all sessions. A `startTimestamp` can be optionally used in the request to get sessions newer than the timestamp.
 
 The `startTimestamp` can be used in conjuction with sessionTopic subscription. In case of connection lost to the Pubsub service, one can use the timestamp from the last event to recovery the missed events.
 
@@ -38,6 +38,31 @@ If no session is found, `sessions` will have an empty array.
 ##### Request
     {
       "startTimestamp": ISO8601 Datetime (optional)
+    }
+
+##### Reponse
+    {
+      "sessions": [ 
+        array of session objects
+      ]
+    }
+
+---
+
+### POST [restBaseUrl]/getSessionsForRecovery (since ISE 3.0)
+
+This is used to get sessions for recovery purpose in case of loss. Loss can be detected if published data if there is a gap in sequence number.
+The `startTimestamp` used in the request should be the timestamp attribute of the last message received.
+The `endTimestamp` is optional. It should be the timestamp attribute of the first message received after the gap in sequence. If not specified, the current time will be used.
+
+If no session is found, `sessions` will have an empty array.
+
+It is possible that the startTimestamp specified is being the recoverable time range. In that case, a "416 Requested Range Not Satisfiable" will be returned and the client should clear cache and get all sessions with `getSessions` call.
+
+##### Request
+    {
+      "startTimestamp": ISO8601 Datetime,
+      "endTimestamp": ISO8601 Datetime
     }
 
 ##### Reponse
