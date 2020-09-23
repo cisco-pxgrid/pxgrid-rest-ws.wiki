@@ -131,6 +131,7 @@ Events are only published if all these are true:
 For creating a cache of sessions, the getSessions query can be used to build the initial cache.
 
     {
+      "sequence": integer sequence number for loss detection (since ISE 3.0)
       "sessions": [ 
         array of session objects
       ]
