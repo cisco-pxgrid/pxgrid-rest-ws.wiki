@@ -180,7 +180,7 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
 
 ### "session" object
 
-| Name         | Type         | Description   | ISE version  |
+| Name         | Type         | Description   | ISE versions  |
 | ------------ | ------------ | ------------  | ------------ |
 | timestamp     | ISO8601 Datetime      | The time that the session record was created or updated in ISE. | 2.3 |
 | state         | String        | <ul> <li>"AUTHENTICATING"</li><li>"AUTHENTICATED"</li><li>"POSTURED"</li><li>"STARTED"</li><li>"DISCONNECTED": Terminated session</li></ul> | 2.3 |
@@ -194,7 +194,7 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
 | nasPortId | String | | 2.3 |
 | nasPortType | String | | 2.3 |
 | nasIdentifier | String | | 2.3 |
-| selectedAuthzProfiles | String | | 3.0 |
+| selectedAuthzProfiles | Array of strings | | 2.4p12, 2.6p5, 2.7p1, 3.0 |
 | postureStatus | String | Posture status of the endpoint. Such as running, complete...etc | 2.3 |
 | endpointProfile | String | | 2.3 |
 | endpointOperatingSystem | String | | 2.3 |
