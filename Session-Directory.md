@@ -51,7 +51,7 @@ If no session is found, `sessions` will have an empty array.
 
 ### POST [restBaseUrl]/getSessionsForRecovery (since ISE 3.0)
 
-This is used to get sessions for recovery purpose in case of loss. Loss can be detected if published data if there is a gap in sequence number.
+This is used to get sessions for recovery purpose in case of loss. Loss can be detected if published data has a gap in sequence number.
 The `startTimestamp` used in the request should be the timestamp attribute of the last message received.
 The `endTimestamp` is optional. It should be the timestamp attribute of the first message received after the gap in sequence. If not specified, the current time will be used.
 
