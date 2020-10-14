@@ -31,9 +31,7 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 
 This is used to get all sessions. A `startTimestamp` can be optionally used in the request to get sessions newer than the timestamp.
 
-The `startTimestamp` can be used in conjuction with sessionTopic subscription. In case of connection lost to the Pubsub service, one can use the timestamp from the last event to recovery the missed events.
-
-If no session is found, `sessions` will have an empty array.
+If no session is found, `sessions` will be an empty array.
 
 ##### Request
     {
