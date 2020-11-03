@@ -241,6 +241,7 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
 | mdmLocation | string | | 2.4 |
 | mdmDeviceManager | string | | 2.4 |
 | mdmLastSyncTime | string | | 2.4 |
+| virtualNetwork | string | | 3.0 |
 
 
 ### "userGroup" object
