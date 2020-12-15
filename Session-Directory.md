@@ -55,7 +55,7 @@ The `endTimestamp` is optional. It should be the timestamp attribute of the firs
 
 If no session is found, `sessions` will have an empty array.
 
-It is possible that the startTimestamp specified is being the recoverable time range. In that case, a "416 Requested Range Not Satisfiable" will be returned and the client should clear cache and get all sessions with `getSessions` call.
+It is possible that the startTimestamp specified is out of the recoverable time range. In that case, a "416 Requested Range Not Satisfiable" will be returned and the client should clear cache and get all sessions with `getSessions` call.
 
 ##### Request
     {
