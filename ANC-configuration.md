@@ -102,7 +102,7 @@ Operation will always finish and set status to success or failure. If it takes t
 This is used to get endpoints with policies applied
 
 An empty json structure must be sent as the request.
-If no endpoint policy is found, `endpointPolicies` will have an empty array.
+If no endpoint policy is found, `endpoints` will have an empty array.
 
 ##### Request
     {
@@ -115,12 +115,45 @@ If no endpoint policy is found, `endpointPolicies` will have an empty array.
       ]
     }
 
+### POST [restBaseUrl]/getEndpointPolicies (since ISE 2.6p7 2.7p2 3.0)
+This is used to get endpoints with policies applied using both MAC address and NAS IP address.
+
+An empty json structure must be sent as the request.
+If no endpoint policy is found, `endpoints` will have an empty array.
+
+##### Request
+    {
+    }
+
+##### Reponse
+    {
+      "endpoints": [
+        array of endpoint object      
+      ]
+    }
+
+
 ### POST [restBaseUrl]/getEndpointByMacAddress
 If endpoint does not exist, HTTP status "204 No content" will be returned.
 
 ##### Request
     {
       "macAddress": string (required)
+    }
+
+##### Reponse
+    {
+      endpoint object
+    }
+
+### POST [restBaseUrl]/getEndpointByNasIpAddress (since ISE 2.6p7, 2.7p2, 3.0)
+Get endpoint with MAC address and NAS IP Address
+If endpoint does not exist, HTTP status "204 No content" will be returned.
+
+##### Request
+    {
+      "macAddress": string (required),
+      "nasIpAddress": string (required)
     }
 
 ##### Reponse
@@ -175,6 +208,40 @@ If endpoint does not have an existing policy applied, the return status will be 
       status object
     }
 
+### POST [restBaseUrl]/applyEndpointPolicy (since ISE 2.6p7, 2.7p2, 3.0)
+Apply a policy to the endpoint using MAC Address, NAS IP Address and other parameters
+If endpoint does not have an existing policy applied, the return status will be FAILURE with reason "mac address is not associated with a policy".
+
+##### Request
+    {
+      "policy": string (required),
+      "macAddress": string (required),
+      "nasIpAddress": string (required),
+      "sessionId": string (optional),
+      "nasPortId": string (optional),
+      "ipAddress": string (optional),
+      "userName": string (optional)
+    }
+
+##### Reponse
+    {
+      status object
+    }
+
+### POST [restBaseUrl]/clearEndpointPolicy (since ISE 2.6p7, 2.7p2, 3.0)
+Apply a policy to the endpoint using MAC Address, NAS IP Address and other parameters
+If endpoint does not have an existing policy applied, the return status will be FAILURE with reason "mac address is not associated with a policy".
+
+##### Request
+    {
+      "macAddress": string (required),
+      "nasIpAddress": string (required)
+    }
+
+##### Reponse
+    {
+      status object
+    }
 
 ### POST [restBaseUrl]/getOperationStatus
 
@@ -225,15 +292,17 @@ If operation does not exist, HTTP status "204 No content" will be returned.
 
 ### "action" type
 "action" type can be on of the following strings:
-- QUARANTINE
-- SHUT_DOWN
+- QUARANTINE (Disconnect the target client(after which it may reconnect)
+- SHUT_DOWN (For wired devices, shutdown the port of the device, preventing reconnection.)
 - PORT_BOUNCE
+- RE_AUTHENTICATE (Force a target client to do Re-Authentication. Since ISE 2.6p7, 2.7p2, 3.0)
    
 ### "status" object
 | Name         | Type         | Description   | ISE version  |
 | ------------ | ------------ | ------------  | ------------ |
 | operationId   | string        | | 2.4 |
 | macAddress    | string        | MAC address where operation is performed | 2.4 |
+| nasIpAddress  | string        | NAS IP address where operation is performed | 2.6p7, 2.7p2, 3.0 |
 | status        | string        | RUNNING, SUCCESS or FAILURE | 2.4 |
 | failureReason | string        | The reason if it fails | 2.4 |
 
