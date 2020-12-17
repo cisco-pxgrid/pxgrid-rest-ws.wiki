@@ -21,7 +21,7 @@ If none of the nodes work, it is recommended to retry at least 60 seconds later 
 
 # Timeouts and limits
 To protect the messaging system, ISE WS Pubsub service has these soft limits:
-- 200 connections per ISE node
+- 100 connections per ISE node
 - 2 connections per user
 - 6 connections per source IP address
 - 100K bytes message size
