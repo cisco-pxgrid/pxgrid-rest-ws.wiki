@@ -193,7 +193,7 @@ For creating a cache of user groups, the getUserGroups query can be used to buil
 | nasPortType | String | | 2.3 |
 | nasIdentifier | String | | 2.3 |
 | selectedAuthzProfiles | Array of strings | | 2.4p12, 2.6p5, 2.7p1, 3.0 |
-| postureStatus | String | Posture status of the endpoint. Such as running, complete...etc | 2.3 |
+| postureStatus | String | Posture status of the endpoint. Compliant or NonCompliant | 2.3 |
 | endpointProfile | String | | 2.3 |
 | endpointOperatingSystem | String | | 2.3 |
 | ctsSecurityGroup | String | This is the Trustsec security group name | 2.3 |
