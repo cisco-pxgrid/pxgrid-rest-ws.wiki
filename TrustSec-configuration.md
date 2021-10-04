@@ -154,7 +154,7 @@ If no egress policy is found, `egressPolicies` will have an empty array.
     }
 
 - `id` -- id of desired record
-- `matrixId` -- id of desired matrix that contain the records
+- `matrixId` -- id of desired matrix that contains the records
 - `startIndex` -- first index to begin returning records
 - `recordCount` -- number of records to return
 - `startTimestamp` (inclusive) -- filters existing and deleted records starting from given time
@@ -207,11 +207,53 @@ This topic provides events of security group configuration changes.
 
 ### securityGroupAclTopic
 
-This topic provides events of security group configuration changes.
+This topic provides events of security group acl configuration changes.
 
     {
-      "operation": operation type,
-      "securityGroupAcl": securityGroupAcl object      
+      "id": string,
+      "name": string,
+      "description": string,
+      "ipVersion": string,
+      "acl": string,
+      "modelledContent": modelledContent object,
+      "generationId": string,
+      "isReadOnly": boolean,
+      "sequence": long,
+      "deleted" : boolean,
+      "timestamp" :  ISO8601 Datetime,
+    }
+
+### virtualNetworkTopic
+
+This topic provides events of security group acl configuration changes.
+
+    {
+      "id": string,
+      "name": string,
+      "additionalAttributes": string,
+      "sequence": long,
+      "deleted" : boolean,
+      "timestamp" :  ISO8601 Datetime,
+    }
+
+### egressPolicyTopic
+
+This topic provides events of egress policy configuration changes.
+
+    {
+      "id": string,
+      "name": string,
+      "description": string,
+      "sourceSgtId": string,
+      "sourceSgtName": string,
+      "destinationSgtId": string,
+      "destinationSgtName": string,
+      "matrixCellStatus": string,
+      "sgaclIds": array of strings,
+      "defaultRule": string,
+      "sequence": long,
+      "deleted": boolean,
+      "timestamp": ISO8601 Datetime
     }
 ---
 
