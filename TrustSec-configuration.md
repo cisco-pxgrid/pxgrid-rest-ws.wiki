@@ -9,6 +9,9 @@ This provides the configuration for TrustSec.
 | wsPubsubService | | com.cisco.ise.pubsub | 2.4 |
 | securityGroupTopic | | /topic/com.cisco.ise.config.trustsec.security.group | 2.4 |
 | securityGroupAclTopic | | /topic/com.cisco.ise.config.trustsec.security.group.acl | 2.4p13 2.6p9 2.7 |
+| securityGroupVnVlanTopic | | /topic/com.cisco.ise.config.trustsec.security.group.vnvlan | 3.0 |
+| virtualnetworkTopic | | /topic/com.cisco.ise.config.trustsec.virtualnetwork | 3.1 |
+| egressPolicyTopic | | /topic/com.cisco.ise.config.trustsec.egress.policy | 3.2 |
 
 ---
 
@@ -16,23 +19,43 @@ This provides the configuration for TrustSec.
 
 ### POST [restBaseUrl]/getSecurityGroups
 
-The is used to get security groups.
-The security group `id` can be specified. If not specified, all security groups are returned.
+This used to get security groups.
+The security group `id` can be specified for a particular security group.
+If not specified, all existing security groups are returned. These can be filtered by remaining optional parameters.
 
 If no request parameter is used, an empty json structure must be sent.
 If no security group is found, `securityGroups` will have an empty array.
 
+`totalCount` returns the total number of existing security groups.
+`deletedSecurityGroups` will have an empty array unless `startTimestamp` is provided. If provided, `deletedSecurityGroups` returns an array of security groups that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive).
+
 ##### Request
     {      
-      // Returns all if ID not specified
-      "id": string (optional)
+      // Request to filter results
+      "id": string (optional),
+      "startIndex": int (optional),
+      "recordCount": int (optional),
+      "startTimestamp": ISO8601 Datetime (optional),
+      "endTimestamp": ISO8601 Datetime (optional),
     }
+
+- `id` -- id of desired record
+- `startIndex` -- first index to begin returning records
+- `recordCount` -- number of records to return
+- `startTimestamp` (inclusive) -- filters existing and deleted records starting from given time
+- `endTimestamp` (inclusive) -- filters existing records up to given time. Also filters deleted records if `startTimestamp` is also provided
+
+
 
 ##### Reponse
     {
+      "totalCount": string int,
       "securityGroups": [
         array of securityGroup object      
-      ]
+      ],
+      "deletedSecurityGroups": [
+        array of deleted securityGroup object    
+      ],
     }
 
 ---
@@ -46,20 +69,72 @@ If no request parameter is used, an empty json structure must be sent.
 If no security group ACL is found, `securityGroupAcls` will have an empty array.
 
 ##### Request
-    {
-      // Returns all if ID not specified
-      "id": string (optional)
+    {      
+      // Request to filter results
+      "id": string (optional),
+      "startIndex": int (optional),
+      "recordCount": int (optional)
     }
+
+- `id` -- id of desired record
+- `startIndex` -- first index to begin returning records
+- `recordCount` -- number of records to return
+
 
 ##### Reponse
     {
+      "totalCount": string int,
       "securityGroupAcls": [
         array of securityGroupAcl object      
-      ]
+      ],
+      "deletedSecurityGroupAcls": [
+        array of deleted securityGroupAcl object    
+      ],
     }
 
 ---
+### POST [restBaseUrl]/getVirtualNetwork
 
+This used to get virtual networks.
+The virtual network `id` can be specified for a particular virtual networks.
+If not specified, all existing virtual networks are returned. These can be filtered by remaining optional parameters.
+
+If no request parameter is used, an empty json structure must be sent.
+If no virtual network is found, `virtualNetworks` will have an empty array.
+
+`totalCount` returns the total number of existing virtual networks.
+`deletedVirtualNetworks` will have an empty array unless `startTimestamp` is provided. If provided, `deletedVirtualNetworks` returns an array of virtual networks that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive).
+
+##### Request
+    {      
+      // Request to filter results
+      "id": string (optional),
+      "startIndex": int (optional),
+      "recordCount": int (optional),
+      "startTimestamp": ISO8601 Datetime (optional),
+      "endTimestamp": ISO8601 Datetime (optional),
+    }
+
+- `id` -- id of desired record
+- `startIndex` -- first index to begin returning records
+- `recordCount` -- number of records to return
+- `startTimestamp` (inclusive) -- filters existing and deleted records starting from given time
+- `endTimestamp` (inclusive) -- filters existing records up to given time. Also filters deleted records if `startTimestamp` is also provided
+
+
+
+##### Reponse
+    {
+      "totalCount": string int,
+      "virtualNetworks": [
+        array of virtualNetwork object      
+      ],
+      "deletedVirtualNetworks": [
+        array of deleted virtualNetwork object    
+      ],
+    }
+
+---
 ### POST [restBaseUrl]/getEgressPolicies
 
 This is used to get egress policies.
@@ -68,16 +143,34 @@ An empty json structure must be sent as the request.
 If no egress policy is found, `egressPolicies` will have an empty array.
 
 ##### Request
-    {
+    {      
+      // Request to filter results
+      "id": string (optional),
+      "matrixId": string (optional),
+      "startIndex": int (optional),
+      "recordCount": int (optional),
+      "startTimestamp": ISO8601 Datetime (optional),
+      "endTimestamp": ISO8601 Datetime (optional),
     }
+
+- `id` -- id of desired record
+- `matrixId` -- id of desired matrix that contain the records
+- `startIndex` -- first index to begin returning records
+- `recordCount` -- number of records to return
+- `startTimestamp` (inclusive) -- filters existing and deleted records starting from given time
+- `endTimestamp` (inclusive) -- filters existing records up to given time. Also filters deleted records if `startTimestamp` is also provided
+
 
 ##### Reponse
     {
+      "totalCount": string int,
       "egressPolicies": [
         array of egressPolicy object      
-      ]
+      ],
+      "deletedEgressPolicies": [
+        array of deleted egressPolicy object    
+      ],
     }
-
 ---
 
 ### POST [restBaseUrl]/getEgressMatrices
