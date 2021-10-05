@@ -27,7 +27,7 @@ If no request parameter is used, an empty json structure must be sent.
 If no security group is found, `securityGroups` will have an empty array.
 
 `totalCount` returns the total number of existing security groups.
-`deletedSecurityGroups` will have an empty array unless `startTimestamp` is provided. If provided, `deletedSecurityGroups` returns an array of security groups that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive).
+`deletedSecurityGroups` will have an empty array unless `startTimestamp` is provided. If provided, `deletedSecurityGroups` returns an array of security groups that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive). Deleted security groups will only contain basic information (id, name, and timestamp) and tag value will be -1.
 
 ##### Request
     {      
@@ -68,17 +68,24 @@ The `id` for security group ACLs can be specified. If not specified, all securit
 If no request parameter is used, an empty json structure must be sent.
 If no security group ACL is found, `securityGroupAcls` will have an empty array.
 
+`totalCount` returns the total number of existing security groups.
+`deletedSecurityGroupAcls` will have an empty array unless `startTimestamp` is provided. If provided, `deletedSecurityGroupAcls` returns an array of security group ACLs that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive). Deleted security group ACLs will only contain basic information (id, name, and timestamp).
+
 ##### Request
     {      
       // Request to filter results
       "id": string (optional),
       "startIndex": int (optional),
-      "recordCount": int (optional)
+      "recordCount": int (optional),
+      "startTimestamp": ISO8601 Datetime (optional),
+      "endTimestamp": ISO8601 Datetime (optional),
     }
 
 - `id` -- id of desired record
 - `startIndex` -- first index to begin returning records
 - `recordCount` -- number of records to return
+- `startTimestamp` (inclusive) -- filters existing and deleted records starting from given time
+- `endTimestamp` (inclusive) -- filters existing records up to given time. Also filters deleted records if `startTimestamp` is also provided
 
 
 ##### Reponse
@@ -95,7 +102,7 @@ If no security group ACL is found, `securityGroupAcls` will have an empty array.
 ---
 ### POST [restBaseUrl]/getVirtualNetwork
 
-This used to get virtual networks.
+This is used to get virtual networks.
 The virtual network `id` can be specified for a particular virtual networks.
 If not specified, all existing virtual networks are returned. These can be filtered by remaining optional parameters.
 
@@ -103,7 +110,7 @@ If no request parameter is used, an empty json structure must be sent.
 If no virtual network is found, `virtualNetworks` will have an empty array.
 
 `totalCount` returns the total number of existing virtual networks.
-`deletedVirtualNetworks` will have an empty array unless `startTimestamp` is provided. If provided, `deletedVirtualNetworks` returns an array of virtual networks that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive).
+`deletedVirtualNetworks` will have an empty array unless `startTimestamp` is provided. If provided, `deletedVirtualNetworks` returns an array of virtual networks that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive). Deleted virtual networks will only contain basic information (id, name, and timestamp).
 
 ##### Request
     {      
@@ -139,8 +146,14 @@ If no virtual network is found, `virtualNetworks` will have an empty array.
 
 This is used to get egress policies.
 
-An empty json structure must be sent as the request.
+The egress policy `id` can be specified for a particular egress policies.
+If not specified, all existing egress policies are returned. These can be filtered by remaining optional parameters.
+
+If no request parameter is used, an empty json structure must be sent.
 If no egress policy is found, `egressPolicies` will have an empty array.
+
+`totalCount` returns the total number of existing egress policies.
+`deletedEgressPolicies` will have an empty array unless `startTimestamp` is provided. If provided, `deletedEgressPolicies` returns an array of egress policies that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive). Deleted egress policies will only contain basic information (id, matrixId, name, and timestamp).
 
 ##### Request
     {      
@@ -225,7 +238,7 @@ This topic provides events of security group acl configuration changes.
 
 ### virtualNetworkTopic
 
-This topic provides events of security group acl configuration changes.
+This topic provides events of virtual network configuration changes.
 
     {
       "id": string,
@@ -255,6 +268,7 @@ This topic provides events of egress policy configuration changes.
       "deleted": boolean,
       "timestamp": ISO8601 Datetime
     }
+
 ---
 
 # Objects
@@ -267,12 +281,13 @@ This topic provides events of egress policy configuration changes.
 
 ### "securityGroup" object
 
-| Name          | Type          | Description   |
-| ------------- | ------------- | ------------- |
-| id | string | |
-| name | string | |
-| description | string | |
-| tag | integer | |
+| Name          | Type          | Description   | ISE version   |
+| ------------- | ------------- | ------------- |------------- |
+| id | string | | |
+| name | string | | |
+| description | string | | |
+| tag | integer | | |
+| timestamp | ISO8601 Datetime | | 3.2 |
 
 ---
 
@@ -286,13 +301,26 @@ This topic provides events of egress policy configuration changes.
 | description | String | | 2.4 |
 | ipVersion | String | IPV4 or IPV6 | 2.4 |
 | acl | String | | 2.4 |
+| modelledContent | Object | | 3.1 |
 | generationId | String | | 2.4 |
+| timestamp | ISO8601 Datetime | | 3.2 |
+
+---
+### "virtualNetwork" object
+
+| Name          | Type          | Description   | ISE version   |
+| ------------- | ------------- | ------------- |------------- |
+| id | string | | 3.1 |
+| name | string | | 3.1 |
+| additionalAttributes | string | json string | 3.1 |
+| timestamp | ISO8601 Datetime | | 3.1, 3.2 |
+
 
 ---
 
 ### "egressPolicy" object
-| Name          | Type          | Description   |
-| ------------- | ------------- | ------------- |
+| Name          | Type          | Description   | ISE version  |
+| ------------- | ------------- | ------------- |------------- |
 | id | string | |
 | name | string | |
 | matrixId | string | Matrix this policy belongs to |
@@ -301,6 +329,7 @@ This topic provides events of egress policy configuration changes.
 | sourceSecurityGroupId | string | |
 | destinationSecurityGroupId | string | |
 | sgaclIds | array of strings | IDs of the SGACLs being used |
+| timestamp | ISO8601 Datetime | | 3.2 |
 
 ---
 
@@ -320,18 +349,27 @@ This topic provides events of egress policy configuration changes.
     		"id": "92adf9f0-8c01-11e6-996c-525400b48521",
     		"name": "Unknown",
     		"description": "Unknown Security Group",
-    		"tag": 0
+    		"tag": 0,
+                "timestamp": "2021-09-30T00:18:46.664Z"
     	}, {
     		"id": "92bb1950-8c01-11e6-996c-525400b48521",
     		"name": "ANY",
     		"description": "Any Security Group",
-    		"tag": 65535
+    		"tag": 65535,
+                "timestamp": "2021-09-30T00:18:46.664Z"
     	}, {
     		"id": "934557f0-8c01-11e6-996c-525400b48521",
     		"name": "Auditors",
     		"description": "Auditor Security Group",
-    		"tag": 9
-    	}]
+    		"tag": 9,
+                "timestamp": "2021-09-30T00:18:46.664Z"
+    	}],
+        "deletedSecurityGroups":[{
+                "id":"53776386-04e3-4726-ab28-5a0c9f468590",
+                "name":"a_sg",
+                "tag":-1,
+                "timestamp":"2021-10-04T14:35:46.303Z",
+        }]
     }
 
 
@@ -342,7 +380,8 @@ This topic provides events of egress policy configuration changes.
     		"description": "Deny IP SGACL",
     		"ipVersion": "IPV4",
     		"acl": "deny ip",
-    		"generationId": "0"
+    		"generationId": "0",
+
     	}, {
     		"id": "92951ac0-8c01-11e6-996c-525400b48521",
     		"name": "Permit IP",
@@ -355,6 +394,7 @@ This topic provides events of egress policy configuration changes.
     
 
     {
+        "totalCount": "6",
     	"egressPolicies": [{
     		"id": "92c1a900-8c01-11e6-996c-525400b48521",
     		"name": "ANY-ANY",
