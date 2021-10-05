@@ -313,7 +313,7 @@ This topic provides events of egress policy configuration changes.
 | id | string | | 3.1 |
 | name | string | | 3.1 |
 | additionalAttributes | string | json string | 3.1 |
-| timestamp | ISO8601 Datetime | | 3.1, 3.2 |
+| timestamp | ISO8601 Datetime | | 3.1 3.2 |
 
 
 ---
