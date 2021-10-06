@@ -19,7 +19,7 @@ This provides the configuration for TrustSec.
 
 ### POST [restBaseUrl]/getSecurityGroups
 
-This used to get security groups.
+This is used to get security groups.
 The security group `id` can be specified for a particular security group.
 If not specified, all existing security groups are returned. These can be filtered by remaining optional parameters.
 
@@ -43,7 +43,7 @@ If no security group is found, `securityGroups` will have an empty array.
 - `startIndex` -- first index to begin returning records
 - `recordCount` -- number of records to return
 - `startTimestamp` (inclusive) -- filters existing and deleted records starting from given time
-- `endTimestamp` (inclusive) -- filters existing records up to given time. Also filters deleted records if `startTimestamp` is also provided
+- `endTimestamp` (inclusive) -- filters existing records up to given time. Also filters deleted records if `startTimestamp` is provided
 
 
 
@@ -62,7 +62,7 @@ If no security group is found, `securityGroups` will have an empty array.
 
 ### POST [restBaseUrl]/getSecurityGroupAcls
 
-The is used to get security group ACLs.
+This is used to get security group ACLs.
 The `id` for security group ACLs can be specified. If not specified, all security group ACLs are returned.
 
 If no request parameter is used, an empty json structure must be sent.
@@ -85,7 +85,7 @@ If no security group ACL is found, `securityGroupAcls` will have an empty array.
 - `startIndex` -- first index to begin returning records
 - `recordCount` -- number of records to return
 - `startTimestamp` (inclusive) -- filters existing and deleted records starting from given time
-- `endTimestamp` (inclusive) -- filters existing records up to given time. Also filters deleted records if `startTimestamp` is also provided
+- `endTimestamp` (inclusive) -- filters existing records up to given time. Also filters deleted records if `startTimestamp` is provided
 
 
 ##### Reponse
@@ -126,7 +126,7 @@ If no virtual network is found, `virtualNetworks` will have an empty array.
 - `startIndex` -- first index to begin returning records
 - `recordCount` -- number of records to return
 - `startTimestamp` (inclusive) -- filters existing and deleted records starting from given time
-- `endTimestamp` (inclusive) -- filters existing records up to given time. Also filters deleted records if `startTimestamp` is also provided
+- `endTimestamp` (inclusive) -- filters existing records up to given time. Also filters deleted records if `startTimestamp` is provided
 
 
 
@@ -171,7 +171,7 @@ If no egress policy is found, `egressPolicies` will have an empty array.
 - `startIndex` -- first index to begin returning records
 - `recordCount` -- number of records to return
 - `startTimestamp` (inclusive) -- filters existing and deleted records starting from given time
-- `endTimestamp` (inclusive) -- filters existing records up to given time. Also filters deleted records if `startTimestamp` is also provided
+- `endTimestamp` (inclusive) -- filters existing records up to given time. Also filters deleted records if `startTimestamp` is provided
 
 
 ##### Reponse
