@@ -27,7 +27,7 @@ If no request parameter is used, an empty json structure must be sent.
 If no security group is found, `securityGroups` will have an empty array.
 
 `totalCount` returns the total number of existing security groups.
-`deletedSecurityGroups` will have an empty array unless `startTimestamp` is provided. If provided, `deletedSecurityGroups` returns an array of security groups that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive). Deleted security groups will only contain basic information (id, name, and timestamp) and tag value will be -1.
+`deletedSecurityGroups` will have an empty array unless `startTimestamp` is provided. If provided, `deletedSecurityGroups` returns an array of security groups that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive). Deleted security group records will only contain basic information (id, name, and timestamp) with tag value as -1 and will be present for 24hrs.
 
 ##### Request
     {      
@@ -69,7 +69,7 @@ If no request parameter is used, an empty json structure must be sent.
 If no security group ACL is found, `securityGroupAcls` will have an empty array.
 
 `totalCount` returns the total number of existing security groups.
-`deletedSecurityGroupAcls` will have an empty array unless `startTimestamp` is provided. If provided, `deletedSecurityGroupAcls` returns an array of security group ACLs that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive). Deleted security group ACLs will only contain basic information (id, name, and timestamp).
+`deletedSecurityGroupAcls` will have an empty array unless `startTimestamp` is provided. If provided, `deletedSecurityGroupAcls` returns an array of security group ACLs that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive). Deleted security group ACL records will only contain basic information (id, name, and timestamp) and will be present for 24hrs.
 
 ##### Request
     {      
@@ -110,7 +110,7 @@ If no request parameter is used, an empty json structure must be sent.
 If no virtual network is found, `virtualNetworks` will have an empty array.
 
 `totalCount` returns the total number of existing virtual networks.
-`deletedVirtualNetworks` will have an empty array unless `startTimestamp` is provided. If provided, `deletedVirtualNetworks` returns an array of virtual networks that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive). Deleted virtual networks will only contain basic information (id, name, and timestamp).
+`deletedVirtualNetworks` will have an empty array unless `startTimestamp` is provided. If provided, `deletedVirtualNetworks` returns an array of virtual networks that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive). Deleted virtual networks will only contain basic information (id, name, and timestamp) and will be present for 24hrs.
 
 ##### Request
     {      
@@ -153,7 +153,7 @@ If no request parameter is used, an empty json structure must be sent.
 If no egress policy is found, `egressPolicies` will have an empty array.
 
 `totalCount` returns the total number of existing egress policies.
-`deletedEgressPolicies` will have an empty array unless `startTimestamp` is provided. If provided, `deletedEgressPolicies` returns an array of egress policies that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive). Deleted egress policies will only contain basic information (id, matrixId, name, and timestamp).
+`deletedEgressPolicies` will have an empty array unless `startTimestamp` is provided. If provided, `deletedEgressPolicies` returns an array of egress policies that have been deleted since the `startTimestamp` (inclusive) up to either current time or `endTimestamp` (inclusive). Deleted egress policies will only contain basic information (id, matrixId, name, and timestamp) and will be present for 24hrs.
 
 ##### Request
     {      
