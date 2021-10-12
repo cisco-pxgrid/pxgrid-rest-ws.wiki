@@ -344,84 +344,110 @@ This topic provides events of egress policy configuration changes.
 ---
 
 ##### Samples
+
+
     {
-    	"securityGroups": [{
+        "totalCount": "3",
+        "securityGroups": [
+            {
+                "description": "Any Security Group",
+                "tag": 65535,
+                "timestamp": "2021-09-30T00:18:46.664Z",
+                "id": "92bb1950-8c01-11e6-996c-525400b48521",
+                "name": "ANY"
+            }, {
     		"id": "92adf9f0-8c01-11e6-996c-525400b48521",
     		"name": "Unknown",
     		"description": "Unknown Security Group",
     		"tag": 0,
                 "timestamp": "2021-09-30T00:18:46.664Z"
-    	}, {
-    		"id": "92bb1950-8c01-11e6-996c-525400b48521",
-    		"name": "ANY",
-    		"description": "Any Security Group",
-    		"tag": 65535,
-                "timestamp": "2021-09-30T00:18:46.664Z"
-    	}, {
+    	    }, {
     		"id": "934557f0-8c01-11e6-996c-525400b48521",
     		"name": "Auditors",
     		"description": "Auditor Security Group",
     		"tag": 9,
                 "timestamp": "2021-09-30T00:18:46.664Z"
-    	}],
-        "deletedSecurityGroups":[{
+    	    }
+        ],
+        "deletedSecurityGroups":[
+            {
                 "id":"53776386-04e3-4726-ab28-5a0c9f468590",
-                "name":"a_sg",
+                "name":"sg1",
                 "tag":-1,
                 "timestamp":"2021-10-04T14:35:46.303Z",
+        ]
+    }
+
+
+    {
+        "totalCount": "2",
+        "securityGroupAcls": [
+            {
+                "description": "Deny IP SGACL",
+                "ipVersion": "IP_AGNOSTIC",
+                "acl": "deny ip",
+                "modelledContent": {
+                    "contractClassifier": []
+                },
+                "generationId": "0",
+                "id": "92919850-8c01-11e6-996c-525400b48521",
+                "name": "Deny IP"
+            }, {
+                "description": "Permit IP SGACL",
+                "ipVersion": "IP_AGNOSTIC",
+                "acl": "permit ip",
+                "modelledContent": {
+                    "contractClassifier": []
+                },
+                "generationId": "0",
+                "id": "92951ac0-8c01-11e6-996c-525400b48521",
+                "name": "Permit IP"
+            }
+        ],
+        "deletedSecurityGroupAcls": [
+            {
+                "id": "ffa51b40-2a55-11ec-bfcd-969230058ed3",
+                "name": "sgacl1"
         }]
     }
 
 
     {
-    	"securityGroupAcls": [{
-    		"id": "92919850-8c01-11e6-996c-525400b48521",
-    		"name": "Deny IP",
-    		"description": "Deny IP SGACL",
-    		"ipVersion": "IPV4",
-    		"acl": "deny ip",
-    		"generationId": "0",
-
-    	}, {
-    		"id": "92951ac0-8c01-11e6-996c-525400b48521",
-    		"name": "Permit IP",
-    		"description": "Permit IP SGACL",
-    		"ipVersion": "IPV4",
-    		"acl": "permit ip",
-    		"generationId": "0"
-    	}]
-    }
-    
-
-    {
-        "totalCount": "6",
-    	"egressPolicies": [{
-    		"id": "92c1a900-8c01-11e6-996c-525400b48521",
-    		"name": "ANY-ANY",
-    		"description": "Default egress rule",
-    		"status": "ENABLED",
-    		"sourceSecurityGroupId": "92bb1950-8c01-11e6-996c-525400b48521",
-    		"destinationSecurityGroupId": "92bb1950-8c01-11e6-996c-525400b48521",
-    		"sgaclIds": ["92951ac0-8c01-11e6-996c-525400b48521"],
-    		"matrixId": "9fa3a33a-329e-43cb-a4cf-7bd38df16e7b"
-    	}, {
-    		"id": "8edb3f11-373f-11e7-bc34-0242ae4776c4",
-    		"name": "BYOD-Auditors",
-    		"status": "ENABLED",
-    		"sourceSecurityGroupId": "935d4cc0-8c01-11e6-996c-525400b48521",
-    		"destinationSecurityGroupId": "934557f0-8c01-11e6-996c-525400b48521",
-    		"sgaclIds": ["130b3d00-36df-11e7-bc34-0242ae4776c4"],
-    		"matrixId": "9fa3a33a-329e-43cb-a4cf-7bd38df16e7b"
-    	}, {
-    		"id": "640add50-36df-11e7-bc34-0242ae4776c4",
-    		"name": "Auditors-BYOD",
-    		"description": "test1",
-    		"status": "ENABLED",
-    		"sourceSecurityGroupId": "934557f0-8c01-11e6-996c-525400b48521",
-    		"destinationSecurityGroupId": "935d4cc0-8c01-11e6-996c-525400b48521",
-    		"sgaclIds": ["92919850-8c01-11e6-996c-525400b48521"],
-    		"matrixId": "9fa3a33a-329e-43cb-a4cf-7bd38df16e7b"
-    	}]
+        "totalCount": "2",
+        "egressPolicies": [
+            {
+                "description": "Default egress rule",
+                "status": "ENABLED",
+                "sourceSecurityGroupId": "92bb1950-8c01-11e6-996c-525400b48521",
+                "destinationSecurityGroupId": "92bb1950-8c01-11e6-996c-525400b48521",
+                "sgaclIds": [
+                    "92951ac0-8c01-11e6-996c-525400b48521"
+                ],
+                "matrixId": "9fa3a33a-329e-43cb-a4cf-7bd38df16e7b",
+                "timestamp": "2016-10-06T20:15:06.714861Z",
+                "id": "92c1a900-8c01-11e6-996c-525400b48521",
+                "name": "ANY-ANY"
+            }, {
+                "status": "MONITOR",
+                "sourceSecurityGroupId": "935d4cc0-8c01-11e6-996c-525400b48521",
+                "destinationSecurityGroupId": "935d4cc0-8c01-11e6-996c-525400b48521",
+                "sgaclIds": [
+                    "92951ac0-8c01-11e6-996c-525400b48521"
+                ],
+                "matrixId": "9fa3a33a-329e-43cb-a4cf-7bd38df16e7b",
+                "timestamp": "2021-10-08T10:43:17.359248Z",
+                "id": "8bf20331-2824-11ec-bfcd-969230058ed3",
+                "name": "sg2-sg3"
+            }
+        ],
+        "deletedEgressPolicies": [
+            {
+                "id": "8c41d0e0-2824-11ec-bfcd-969230058ed3",
+                "matrixId": "9fa3a33a-329e-43cb-a4cf-7bd38df16e7b",
+                "timestamp": "2021-10-08T10:43:17.879974Z",
+                "name": "sg1-sg2"
+            }
+        ]
     }
 
 
@@ -437,4 +463,3 @@ This topic provides events of egress policy configuration changes.
           "monitorAll": false
        }]
     }
-
