@@ -160,6 +160,11 @@ For creating a cache of sessions, the getSessions query can be used to build the
       ]
     }
 
+#### Rate limits
+The publish rate is limited to prevent overloading the consumers and networks.
+From ISE 2.3 to 2.7, the rate limit is 50 batched events per message and 4 msg/s, a total of 200 events/s.
+Since ISE 3.0, the rate limit has increased to 50 batched events per messages of 40 msg/s, a total of 2000 events/s.
+
 ---
 
 ### userGroupTopic
