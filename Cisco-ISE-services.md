@@ -22,6 +22,13 @@ Because it is a separate service, client will require a second lookup to this pu
 For example, `ServiceLookup` for service such as Session Directory returns an attribute wsPubsubService that contains the the pubsub service name.
 This pubsub service name will be used in a second `ServiceLookup`.
 
+### pxGrid Policy 
+
+Each service can define its operations, but this is what generally used in Cisco ISE:
+- For pubsub, service name is com.cisco.ise.pubsub, operation is "[subscribe|publish] [topic]"
+- For REST, service name is the corresponding service, operation is either "gets" or "sets"
+- ISE nodes belongs to "Internal" group, they will not be affected by these policies
+
 ### Examples
 
 ##### Session Directory getSessionByIpAddress
