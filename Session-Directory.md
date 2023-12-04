@@ -16,6 +16,10 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 # Service properties
 | Name          | Description   | Example values |
 | ------------- | ------------- | ------------- | 
+
+| connId | ISE1/ACI1
+
+
 | restBaseUrl | The base URL for APIs | https://[ise-host1]:8910/pxgrid/ise/session |
 | wsPubsubService | The WebSocket Pubsub service name | com.cisco.ise.pubsub |
 | sessionTopic | Topic for session events | /topic/com.cisco.ise.session |
