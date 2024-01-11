@@ -14,6 +14,7 @@ This is ISE SXP service.
 
 ##### Request
     {
+      "filter": JMESFilter for each bindings (optional) (e.g. "tag == `5`")
     }
 
 ##### Reponse
