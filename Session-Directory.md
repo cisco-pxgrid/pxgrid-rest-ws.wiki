@@ -14,14 +14,15 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 
 
 # Service properties
-| Name          | Description   | Example values |
-| ------------- | ------------- | ------------- | 
-| restBaseUrl | The base URL for APIs | https://[ise-host1]:8910/pxgrid/ise/session |
-| wsPubsubService | The WebSocket Pubsub service name | com.cisco.ise.pubsub |
-| sessionTopic | Topic for session events | /topic/com.cisco.ise.session |
-| groupTopic | Topic for user group events | /topic/com.cisco.ise.session.group |
+| Name          | Description   | ISE version   | Example values |
+| ------------- | ------------- | ------------- | ------------- | 
+| restBaseUrl | The base URL for APIs | 2.3 | https://[ise-host1]:8910/pxgrid/ise/session |
+| wsPubsubService | The WebSocket Pubsub service name | 2.3 | com.cisco.ise.pubsub |
+| sessionTopic | Topic for session events | 2.3 | /topic/com.cisco.ise.session |
+| sessionTopicUnfiltered | Topic for session events | 3.3p2, 3.4 |  /topic/com.cisco.ise.session.unfiltered |
+| groupTopic | Topic for user group events | 2.3 | /topic/com.cisco.ise.session.group |
 |  |  |  | 
-| ~~restBaseURL~~ | **Deprecated** This is deprecated from ISE 2.3 and will be removed in the future. Please use restBaseUrl, camelcase even for acronyms | https://[ise-host1]:8910/pxgrid/ise/session |
+| ~~restBaseURL~~ | **Deprecated** This is deprecated from ISE 2.3 and will be removed in the future. Please use restBaseUrl, camelcase even for acronyms | | https://[ise-host1]:8910/pxgrid/ise/session |
 
 ---
 
@@ -168,6 +169,9 @@ For creating a cache of sessions, the getSessions query can be used to build the
 The publish rate is limited to prevent overloading the consumers and networks.
 From ISE 2.3 to 2.7, the rate limit is 50 batched events per message and 4 msg/s, a total of 200 events/s.
 Since ISE 3.0, the rate limit has increased to 50 batched events per messages of 40 msg/s, a total of 2000 events/s.
+
+### sessionTopicUnfiltered (since ISE 3.3p2 and 3.4)
+This topic is similar to sessionTopic except events are also published for session without IP address
 
 ---
 
