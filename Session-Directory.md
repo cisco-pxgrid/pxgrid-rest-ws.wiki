@@ -173,7 +173,7 @@ Since ISE 3.0, the rate limit has increased to 50 batched events per messages of
 ---
 
 ### sessionTopicUnfiltered (since ISE 3.3p2 and 3.4)
-This topic is similar to sessionTopic except events are also published for session without IP address
+This topic is similar to sessionTopic except events are also published for sessions without IP address
 
 ---
 
