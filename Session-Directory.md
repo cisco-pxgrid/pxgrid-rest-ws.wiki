@@ -19,7 +19,7 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 | restBaseUrl | The base URL for APIs | 2.3 | https://[ise-host1]:8910/pxgrid/ise/session |
 | wsPubsubService | The WebSocket Pubsub service name | 2.3 | com.cisco.ise.pubsub |
 | sessionTopic | Topic for session events | 2.3 | /topic/com.cisco.ise.session |
-| sessionTopicComplete | Topic for session events | 3.3p2, 3.4 |  /topic/com.cisco.ise.session.complete |
+| sessionTopicAll | Topic for session events | 3.3p2, 3.4 |  /topic/com.cisco.ise.session.all |
 | groupTopic | Topic for user group events | 2.3 | /topic/com.cisco.ise.session.group |
 |  |  |  | 
 | ~~restBaseURL~~ | **Deprecated** This is deprecated from ISE 2.3 and will be removed in the future. Please use restBaseUrl, camelcase even for acronyms | | https://[ise-host1]:8910/pxgrid/ise/session |
@@ -172,7 +172,7 @@ Since ISE 3.0, the rate limit has increased to 50 batched events per messages of
 
 ---
 
-### sessionTopicComplete (since ISE 3.3p2 and 3.4)
+### sessionTopicAll (since ISE 3.3p2 and 3.4)
 This topic is similar to sessionTopic except events are also published for sessions without IP address
 
 ---
