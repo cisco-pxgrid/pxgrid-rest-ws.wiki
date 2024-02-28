@@ -37,7 +37,7 @@ If no session is found, `sessions` will be an empty array.
 ##### Request
     {
       "startTimestamp": ISO8601 Datetime (optional)
-      "filter": JMESFilter for each session object (optional) (e.g. "nasIpAddress == '10.0.0.1'")
+      "filter": JMESFilter for each session object. e.g. "nasIpAddress == '10.0.0.1'" (optional. since ISE 3.4)
     
     }
 
@@ -113,7 +113,7 @@ If no user group is found, `userGroups` will have an empty array.
 
 ##### Request
     {
-      "filter": JMESFilter for each user group object (optional) 
+      "filter": JMESFilter for each user group object (optional. since ISE 3.4)
       (e.g. "(groups[].name.contains(@, 'User Identity Groups: Employee')).contains(@, `true`)" )
     }
 
