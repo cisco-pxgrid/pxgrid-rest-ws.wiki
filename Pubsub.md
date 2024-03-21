@@ -14,6 +14,12 @@ Subscribers are required to re-subscribe after re-connection.
 | ------------- | ------------- | ------------- | 
 | wsUrl         |               | wss://ise-host1:8910/pxgrid/ise/pubsub |
 
+# Filtering (since ISE 3.4)
+If the topic supports JMESPath filtering. It can be specified in STOMP header "filter".
+The JMESPath filter in ISE is extended with a few more essential filtering mechanisms:
+- IP Address in a subnet: ``` "in_subnet(source, '10.66.0.0/16')" ```
+- Value matches one in an array: ``` "in_array(tag, [`8`,`9`])" ```
+
 # High Availability
 Multiple `wsUrl` can be returned for high availability purpose. All of them provide the same functionality. A client should try each until one of the `wsUrl` connects. The recommended connection timeout is 30 seconds.
 
