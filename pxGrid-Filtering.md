@@ -24,10 +24,10 @@ The below listed bulk download REST APIs will take an optional parameter, "filte
 ## For live data - 
 The StompSubscription object that is sent as a parameter to subscribe method, will have an extra filter attribute in the sample codes, that can be set through constructor as in the sample code snippet below. 
 
-       ###  String filter = "macAddress == '192.168.20.111'";
-       ###  // Subscribe
-       ###  StompSubscription subscription = new StompSubscription(sessionTopic, new SessionHandler(), filter);
-       ###  endpoint.subscribe(subscription);
+         String filter = "macAddress == '192.168.20.111'";
+         // Subscribe
+         StompSubscription subscription = new StompSubscription(sessionTopic, new SessionHandler(), filter);
+         endpoint.subscribe(subscription);
 
 
 # Filter examples 
@@ -37,7 +37,7 @@ pxGrid filtering feature uses JMESPath JSON query language library to filter pxG
 "filter": "source == '10.66.1.12'"
 
 ## Integer Comparison
-"filter": "tag == `5`"
+"filter": "tag == \`5\`"
 
 Note that the quotes used for string ('') and integer (``) are different. 
 
