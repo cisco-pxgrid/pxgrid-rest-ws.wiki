@@ -33,24 +33,24 @@ The StompSubscription object that is sent as a parameter to subscribe method, wi
 # Filter examples 
 pxGrid filtering feature uses JMESPath JSON query language library to filter pxGrid JSON payloads. JMESPath has different syntax for querying an array of JSON objects verses a single JSON object. pxGrid simplifies it and uses the query for single JSON object for both single and array of JSON objects payloads. Refer [https://jmespath.org/](https://jmespath.org/) for more examples and also use the console provided there to try out different filters. 
 
-## String Comparison
+### String Comparison
 "filter": "source == '10.66.1.12'"
 
-## Integer Comparison
+### Integer Comparison
 "filter": "tag == \`5\`"
 
 Note that the quotes used for string ('') and integer (``) are different. 
 
-## Two Conditions(Integer and String)  joined by AND operator(&&)
-"filter": "tag == `5` && source == '10.66.1.13'"
+### Two Conditions(Integer and String)  joined by AND operator(&&)
+"filter": "tag == \`5\` && source == '10.66.1.13'"
 
-## Two Conditions(Integer and String) joined by OR operator(||)
-"filter": "tag == `8` || source == '10.66.1.13'"
+### Two Conditions(Integer and String) joined by OR operator(||)
+"filter": "tag == \`8\` || source == '10.66.1.13'"
 
-## Filter query for nested JSON
+### Filter query for nested JSON
 "filter": "(groups[].name.contains(@, 'IdentityGroup:Employee')).contains(@, `true`)"
 
-## pxGrid extended functions
+### pxGrid extended functions
 JMESPath provides many functions that can be used in query like 
 starts_with, ends_with, contains and many more to do string comparisons. Refer [https://jmespath.org/](https://jmespath.org/) for more functions that the library provides. 
 
