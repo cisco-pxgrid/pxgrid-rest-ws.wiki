@@ -1,10 +1,8 @@
 From Cisco ISE Release 3.4, pxGrid supports filtering of information based on the specific requirements of the clients. pxGrid filtering is supported for the following topics in this version:
 
-TrustSec SXP
-
-Session Directory - Session Topic
-
-Session Directory - Group Topic
+- TrustSec SXP
+- Session Directory - Session Topic
+- Session Directory - Group Topic
 
 In Cisco ISE 3.3 and earlier releases, pxGrid published all the information it received from the publishers to the clients. The pxGrid filtering feature enables clients to receive only the relevant information from the publisher for each subscription. pxGrid information is filtered based on the client provided filters in the following two instances:
 
