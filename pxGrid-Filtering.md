@@ -25,9 +25,9 @@ The below listed bulk download REST APIs will take an optional parameter, "filte
 The StompSubscription object that is sent as a parameter to subscribe method, will have an extra filter attribute in the sample codes, that can be set through constructor as in the sample code snippet below. 
 
        ###  String filter = "macAddress == '192.168.20.111'";
-###         // Subscribe
-###         StompSubscription subscription = new StompSubscription(sessionTopic, new SessionHandler(), filter);
-###         endpoint.subscribe(subscription);
+       ###  // Subscribe
+       ###  StompSubscription subscription = new StompSubscription(sessionTopic, new SessionHandler(), filter);
+       ###  endpoint.subscribe(subscription);
 
 
 # Filter examples 
