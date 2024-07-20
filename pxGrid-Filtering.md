@@ -29,7 +29,7 @@ The StompSubscription object that is sent as a parameter to subscribe method, wi
 
 
 # Filter examples 
-pxGrid filtering feature uses JMESPath JSON query language library to filter pxGrid JSON payloads. JMESPath has different syntax for querying an array of JSON objects verses a single JSON object. pxGrid simplifies it and uses the query for single JSON object for both single and array of JSON objects payloads. Refer [https://jmespath.org/](https://jmespath.org/) for more examples and also use the console provided there to try out different filters. 
+pxGrid filtering feature uses JMESPath JSON query language library to filter pxGrid JSON payloads. JMESPath has different syntax for querying an array of JSON objects verses a single JSON object. pxGrid simplifies it and uses the query for single JSON object for both single and array of JSON objects payloads. Refer [JMESPath ](https://jmespath.org/) for more examples and also use the console provided there to try out different filters. 
 
 ### String Comparison
 "filter": "source == '10.66.1.12'"
@@ -50,7 +50,7 @@ Note that the quotes used for string ('') and integer (``) are different.
 
 ### pxGrid extended functions
 JMESPath provides many functions that can be used in query like 
-starts_with, ends_with, contains and many more to do string comparisons. Refer [https://jmespath.org/](https://jmespath.org/) for more functions that the library provides. 
+starts_with, ends_with, contains and many more to do string comparisons. Refer [JMESPath](https://jmespath.org/) for more functions that the library provides. 
 
 pxGrid has extended JMESPath and provided 2 more functions that can be very useful to users - 
 1. in_subnet
