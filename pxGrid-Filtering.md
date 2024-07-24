@@ -54,10 +54,13 @@ starts_with, ends_with, contains and many more to do string comparisons. Refer [
 
 pxGrid has extended JMESPath and provided 2 more functions that can be very useful to users - 
 1. in_subnet
-eg: "filter": "[?nasIpAddress.in_subnet(@, '10.241.0.20/24)]"
+
+eg: "filter":"in_subnet(nasIpAddress,'10.59.64.0/24')"
+
 
 2. in_array
-eg: "filter": "[?in_array(userName, ['user1', 'user2', 'user3'])]"
+
+eg: "filter": "in_array(userName, ['user1', 'user2', 'user3'])"
 
 
 
