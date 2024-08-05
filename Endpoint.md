@@ -161,7 +161,7 @@ This topic provides events of Endpoint updates. Events are published only when t
 
 # Objects
 
-## "endpoint" object
+### endpoint object
 
 Name | Type | Description | ISE versions
 -- | -- | -- | --
@@ -235,7 +235,7 @@ staticAssignment | String | ·        True   ·        False | 3.3
 endPointPolicy | String |   | 3.3
 callingStationId | String |   | 3.3
 customAttributes | String | JSON string containing key – value pairs of custom   attributes of endpoint. | 3.3
-sequence | Integer |   | 3.5
+sequence | Long |   | 3.5
 
 
 
