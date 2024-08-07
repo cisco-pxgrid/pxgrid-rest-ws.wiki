@@ -1,6 +1,6 @@
 # Service: com.cisco.ise.endpoint
 
-This ISE service provides access to ISE endpoints. An object which can be accessed is
+ISE endpoints are client devices [Eg. Workstations, Mobiles, Printers etc.] which are connected to the ISE managed network devices [Eg. Switches, WLC etc.]. ISE service provides access to these ISE endpoints via the object named
 * Endpoints
 
 
@@ -16,7 +16,7 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 | ------------- | ------------- | ------------- | ------------- | 
 | restBaseUrl | The base URL for APIs | 3.3 | https://[ise-host1]:8910/pxgrid/ise/endpoint/ |
 | wsPubsubService | The WebSocket Pubsub service name | 3.3 | com.cisco.ise.pubsub |
-| endpointTopic | Topic for endpoint events | 3.3 | /topic/com.cisco.ise.endpoint |
+| topic | Topic for endpoint events | 3.3 | /topic/com.cisco.ise.endpoint |
 
 
 ***
@@ -28,12 +28,12 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 It is a REST API which consumes the JSON data and returns the endpoints data in JSON format and provides access to ISE EndPoint Details along with the probe data attributes.
 
 ### Description of the request attributes.
-* order: [Optional]. Order parameter can be specified to select ascending or descending query of the endpoints. Default operation of ascending will be used if nothing is specified. Example: "asc" or "desc"
+* order: [Optional]. Order parameter can be specified to select ascending or descending query of the endpoints. Default operation of ascending will be used if nothing is specified. Example: "ASC" or "DESC"
 * startCreateTimestamp: [Optional] Time filter on the endpoint, if not specified all the endpoints will be queried from endpoint store filter. Expected Format: ISO8601 Datetime. Example: 2024-07-05T06:57:19.595Z
 * startIndex: [Optional] StartIndex can be used to skip initial records to navigate to the next set of endpoints matching the filter.  Default value of 0 will be used if nothing is specified.
 * count: [Optional] Maximum number of records fetched. Default value of 100 will be used if nothing is specified. Number of records which will be present from the start index. 
 * startUpdateTimestamp: [Optional] Time filter on the endpoint, if not specified all the endpoints will be queried from endpoint store filter. Expected Format: ISO8601 Datetime. Example: 2019-07-05T06:57:19.595Z
-* skipConfigCheck: takes either true or false. This will allow to perform download though the option is disabled in ISE GUI.
+* skipConfigCheck: Its an internal attribute that takes either true or false values. This will allow to perform download though "Publish Endpoint Attributes to AI Endpoint Analytics" option is disabled in ISE GUI. Default value is false.
 
 ### Request:
 ```json
@@ -49,96 +49,60 @@ It is a REST API which consumes the JSON data and returns the endpoints data in 
 ### Sample Response: 
 ```json
 {
-    "endpoint": {
-        "macAddress": "12:33:33:33:33:45",
-        "attributes": {
-            "authenticationIdentityStore": "Internal Users",
-            "networkDeviceGroups": "Location#All Locations, Device Type#All Device Types, IPSEC#Is IPSEC Device",
-            "nasPortType": "Ethernet",
-            "uniqueSubjectId": "",
-            "aaaServer": "psn104",
-            "userFetchLastName": "",
-            "matchedPolicyID": "",
-            "framedIpNetmask": "4.4.4.4",
-            "totalCertaintyFactor": "0",
-            "selectedAccessService": "Default Network Access",
-            "identityPolicyMatchedRule": "Default",
-            "networkDeviceName": "DefaultNetworkDevice",
-            "logicalProfile": "",
-            "endPointPolicyID": "",
-            "endpointSource": "Active Directory Probe",
-            "ip": "2.2.2.2",
-            "phoneId": "",
-            "deviceRegistrationStatus": "NotRegistered",
-            "staticGroupAssignment": "false",
-            "postureAssessmentStatus": "NotApplicable",
-            "deviceIpAddress": "10.110.146.73",
-            "nasPort": "123456",
-            "identityGroupID": "aa0e8b20-8bff-11e6-996c-525400b48521",
-            "macAddress": "12:33:33:33:33:45",
-            "authenticationMethod": "PAP_ASCII",
-            "failureReason": "-",
-            "allowedProtocolMatchedRule": "Default",
-            "userType": "User",
-            "destinationIpAddress": "10.126.68.104",
-            "destinationPort": "1812",
-            "policyVersion": "1",
-            "oui": "UNKNOWN",
-            "nasPortId": "111",
-            "framedIpAddress": "2.2.2.2",
-            "portalUser": "",
-            "registrationTimeStamp": "0",
-            "endPointMACAddress": "12-33-33-33-33-45",
-            "deviceIdentifier": "",
-            "identityGroup": "Unknown",
-            "mdmServerId": "",
-            "lastNmapScanTime": "0",
-            "nmapScanCount": "0",
-            "userFetchFirstName": "",
-            "nasIdentifier": "3.3.3.3",
-            "firstCollection": "1721385205822",
-            "nasIpAddress": "1.1.1.1",
-            "selectedAuthenticationIdentityStores": "Internal Users, All_AD_Join_Points, Guest Users",
-            "nmapSubnetScanID": "0",
-            "postureApplicable": "Yes",
-            "endPointProfilerServer": "psn104.demo.local",
-            "userFetchEmail": "",
-            "updateTime": "0",
-            "userName": "user1",
-            "matchedPolicy": "Unknown",
-            "byodRegistration": "Unknown",
-            "nadDeviceType": "Device Type#All Device Types",
-            "createTime": "1721385207337",
-            "dhcpHostName": "",
-            "selectedAuthorizationProfiles": "PermitAccess",
-            "authorizationPolicyMatchedRule": "Basic_Authenticated_Access",
-            "userFetchUserName": "Rajath",
-            "messageCode": "5200",
-            "lastActivity": "1721385214051",
-            "location": "Location#All Locations",
-            "cacheUpdateTime": "1721385214055",
-            "staticAssignment": "false",
-            "endPointPolicy": "Unknown",
-            "callingStationId": "12:33:33:33:33:45"
-        },
-        "customAttributes": {}
-    },
-    " sequence ": 1
+    "endpoints": [
+        {
+            "macAddress": "00:50:56:B2:FE:BF",
+            "attributes": {
+                "destinationPort": "1813",
+                "policyVersion": "1",
+                "oui": "VMware, Inc.",
+                "mfcInfoHardwareModel": "VMWare-Device",
+                "mfcInfoEndpointType": "Workstation",
+                "matchedPolicyID": "3af39770-8c00-11e6-996c-525400b48521",
+                "framedIpAddress": "9.133.10.39",
+                "totalCertaintyFactor": "10",
+                "portalUser": "",
+                "timeToProfile": "19",
+                "edfCreateTime": "2024-07-19T11:10:08.654Z",
+                "identityGroup": "Profiled",
+                "lastNmapScanTime": "0",
+                "nmapScanCount": "0",
+                "firstCollection": "1721387408615",
+                "edfUpdateTime": "",
+                "nasIpAddress": "9.129.4.78",
+                "logicalProfile": "",
+                "mfcInfoDeviceType": "Workstation",
+                "endPointPolicyID": "3af39770-8c00-11e6-996c-525400b48521",
+                "mfcInfoOperatingSystem": "",
+                "endpointSource": "RADIUS Probe",
+                "nmapSubnetScanID": "0",
+                "ip": "9.133.10.39",
+                "postureApplicable": "Yes",
+                "endPointProfilerServer": "podN-Ise9.sta-lab.com",
+                "deviceRegistrationStatus": "NotRegistered",
+                "staticGroupAssignment": "false",
+                "updateTime": "0",
+                "mfcInfoHardwareManufacturer": "VMware, Inc.",
+                "deviceIpAddress": "9.129.4.78",
+                "matchedPolicy": "VMWare-Device",
+                "byodRegistration": "Unknown",
+                "identityGroupID": "aa10ae00-8bff-11e6-996c-525400b48521",
+                "macAddress": "00:50:56:B2:FE:BF",
+                "failureReason": "5436 RADIUS packet already in the process",
+                "messageCode": "5436",
+                "devicePort": "59323",
+                "lastActivity": "1721387408616",
+                "staticAssignment": "false",
+                "endPointPolicy": "VMWare-Device",
+                "destinationIpAddress": "9.132.5.143",
+                "callingStationId": "00-50-56-B2-FE-BF"
+            },
+            "customAttributes": {},
+            "timestamp": "2024-07-19T11:10:08.654Z"
+        }
+    ]
 }
 ```
-
-***
-
-
-### Important points to remember:
-* Client must keep track of the sequence attribute in the JSON response to verify the receival of all messages.
-* Sequence will get incremented by one for every publish of the endpoints data.
-* Bulk download to be performed when the sequence is 0.
-* When the sequence number reaches Long.MAX_VALUE, sequence will be reset to 1.
-* ‘gets’ is the service operation tagged to this API.
-* Upon restart, PxGrid publishes two messages with sequence number 0 and 1 having identical content in them which suggests the new consumers to perform bulk download.
-* If the client receives an unexpected sequence number from PxGrid, client needs to perform a bulk download operation.
-
 
 ***
 
@@ -150,12 +114,23 @@ This topic provides events of Endpoint updates. Events are published only when t
 
 ```json
 {
-  "endpoint": [ 
+  "endpoints": [ 
     "array of endpoint objects"
   ]
-"sequence": "long sequence number for loss detection (since ISE 3.4)"
+  "sequence": "long sequence number for loss detection (since ISE 3.5)"
 }
 ```
+
+***
+
+### Important points to remember:
+* Client must keep track of the sequence attribute in the JSON response to verify the receival of all messages.
+* Sequence will get incremented by one for every publish of the endpoints data.
+* Bulk download to be performed when the sequence is 0.
+* When the sequence number reaches Long.MAX_VALUE, sequence will be reset to 1.
+* ‘gets’ is the service operation tagged to this API.
+* Upon restart, PxGrid publishes two messages with sequence number 0 and 1 having identical content in them which suggests the new consumers to perform bulk download.
+* If the client receives an unexpected sequence number from PxGrid, client needs to perform a bulk download operation.
 
 ***
 
@@ -236,6 +211,16 @@ endPointPolicy | String |   | 3.3
 callingStationId | String |   | 3.3
 customAttributes | String | JSON string containing key – value pairs of custom   attributes of endpoint. | 3.3
 sequence | Long |   | 3.5
+mfcInfoHardwareModel | String | Provides information about the hardware model | 3.3
+mfcInfoEndpointType | String | Provides information about the endpoint type | 3.3
+timeToProfile | String | Time taken to profile the endpoint |
+edfCreateTime | String | Creation time of the endpoint | 
+edfUpdateTime | String | Update time of the endpoint |
+mfcInfoDeviceType | String | Provides information about the device type | 3.3
+mfcInfoHardwareManufacturer | String | Provides information about the Hardware Manufacturer | 3.3
+devicePort | String | Device port of the endpoint | 
+
+
 
 
 
