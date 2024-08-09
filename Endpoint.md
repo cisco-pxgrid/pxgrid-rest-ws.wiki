@@ -1,7 +1,6 @@
 # Service: com.cisco.ise.endpoint
 
-ISE endpoints are client devices [Eg. Workstations, Mobiles, Printers etc.] which are connected to the ISE managed network devices [Eg. Switches, WLC etc.]. ISE service provides access to these ISE endpoints via the object named
-* Endpoints
+ISE endpoints are client devices [Eg. Workstations, Mobiles, Printers etc.] which are connected to the ISE managed network devices [Eg. Switches, WLC etc.]. ISE service provides access to these ISE endpoints via the object named **Endpoints**.
 
 
 ## Multiple nodes. Use one.
@@ -11,7 +10,27 @@ ServiceLookup may return more than one nodes providing this service. Each node i
 Go through the list of nodes until one succeed. If none of them work, sleep for retry. Redo ServiceLookup before retry as there maybe service updates.
 
 
-# Service properties
+***
+
+
+## Sample ServiceLookup response
+```
+{
+    "services": [
+        {
+            "name": "com.cisco.ise.endpoint",
+            "nodeName": "~nodename",
+            "properties": {
+                "wsPubsubService": "com.cisco.ise.pubsub",
+                "restBaseUrl": "https://[ise-host1]:8910/pxgrid/ise/endpoint",
+                "topic": "/topic/com.cisco.ise.endpoint"
+            }
+        }
+    ]
+}
+```
+
+### Service properties
 | Name          | Description   | ISE version   | Example values |
 | ------------- | ------------- | ------------- | ------------- | 
 | restBaseUrl | The base URL for APIs | 3.3 | https://[ise-host1]:8910/pxgrid/ise/endpoint/ |
@@ -114,10 +133,9 @@ This topic provides events of Endpoint updates. Events are published only when t
 
 ```json
 {
-  "endpoints": [ 
-    "array of endpoint objects"
-  ]
-  "sequence": "long sequence number for loss detection (since ISE 3.5)"
+  "endpoint": {
+    "endpoint object information"
+  }, "sequence": "long sequence number for loss detection (From ISE 3.5 onwards)"
 }
 ```
 
