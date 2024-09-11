@@ -16,6 +16,7 @@ This is ISE SXP service.
     {
       "filter": JMESFilter for each bindings (optional) (e.g. "tag == `5`")
     }
+Refer [pxGrid filtering ](https://github.com/cisco-pxgrid/pxgrid-rest-ws/wiki/pxGrid-Filtering) for more details on how to use filters.
 
 ##### Reponse
     {
