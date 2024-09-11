@@ -40,7 +40,7 @@ If no session is found, `sessions` will be an empty array.
       "filter": JMESFilter for each session object. e.g. "nasIpAddress == '10.0.0.1'" (optional. since ISE 3.4)
     
     }
-
+Refer [pxGrid filtering ](https://github.com/cisco-pxgrid/pxgrid-rest-ws/wiki/pxGrid-Filtering) for more details on how to use filters.
 ##### Reponse
     {
       "sessions": [ 
