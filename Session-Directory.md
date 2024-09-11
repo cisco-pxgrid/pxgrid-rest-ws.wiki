@@ -116,6 +116,7 @@ If no user group is found, `userGroups` will have an empty array.
       "filter": JMESFilter for each user group object (optional. since ISE 3.4)
       (e.g. "(groups[].name.contains(@, 'User Identity Groups: Employee')).contains(@, `true`)" )
     }
+Refer [pxGrid filtering ](https://github.com/cisco-pxgrid/pxgrid-rest-ws/wiki/pxGrid-Filtering) for more details on how to use filters.
 
 ##### Reponse
     {
