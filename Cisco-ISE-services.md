@@ -85,4 +85,4 @@ The followings are detailed reference guides for each service:
 ### Limits
 To protect the system, ISE pxGrid HTTP API has these limits:
 - 50 concurrent API requests
-- 5 authentication failures per source IP in 5 minutes
+- 5 authentication failures per source IP within the last 5 minutes
