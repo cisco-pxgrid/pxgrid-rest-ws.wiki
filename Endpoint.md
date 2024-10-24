@@ -47,12 +47,14 @@ Go through the list of nodes until one succeed. If none of them work, sleep for 
 It is a REST API which consumes the JSON data and returns the endpoints data in JSON format and provides access to ISE EndPoint Details along with the probe data attributes.
 
 ### Description of the request attributes.
-* order: [Optional]. Order parameter can be specified to select ascending or descending query of the endpoints. Default operation of ascending will be used if nothing is specified. Example: "ASC" or "DESC". It works on the startCreateTimestamp and startUpdateTimestamp and orders the data based on which timestamp is used in the request.
-* startCreateTimestamp: [Optional] Create time filter on the endpoint, if not specified all the endpoints will be queried from endpoint store filter. Expected Format: ISO8601 Datetime. Example: 2024-07-05T06:57:19.595Z
+* order: [Optional]. Order parameter can be specified to select ascending or descending query of the endpoints. Default operation of ascending will be used if nothing is specified. Example: "ASC" or "DESC". It works on the startCreateTimestamp and startUpdateTimestamp and orders the data based on which timestamp is used in the request. ASC sorting will be supported currently, and DESC sorting will be implemented in the coming days.
+* startCreateTimestamp: [Optional] Create time filter on the endpoint, if not specified all the endpoints will be queried from ISE database. Expected Format: ISO8601 Datetime. Example: 2024-07-05T06:57:19.595Z
 * startIndex: [Optional] StartIndex can be used to skip initial records to navigate to the next set of endpoints matching the filter.  Default value of 0 will be used if nothing is specified.
 * count: [Optional] Maximum number of records fetched. Default value of 100 will be used if nothing is specified. Number of records which will be present from the start index. 
-* startUpdateTimestamp: [Optional] Update time filter on the endpoint, if not specified all the endpoints will be queried from endpoint store filter. Expected Format: ISO8601 Datetime. Example: 2019-07-05T06:57:19.595Z
+* startUpdateTimestamp: [Optional] Update time filter on the endpoint, if not specified all the endpoints will be queried from ISE database. Expected Format: ISO8601 Datetime. Example: 2019-07-05T06:57:19.595Z
 * skipConfigCheck: Its an internal attribute that takes either true or false values. This will allow to perform download though "Publish Endpoint Attributes to AI Endpoint Analytics" option is disabled in ISE GUI. Default value is false.
+
+Note: startCreateTimestamp or startUpdateTimestamp is mandatory, i.e. either one of the attributes is required in the request sent to ISE.
 
 ### Request:
 ```json
