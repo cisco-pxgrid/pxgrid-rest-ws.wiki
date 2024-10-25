@@ -30,6 +30,7 @@ Refer [pxGrid filtering ](https://github.com/cisco-pxgrid/pxgrid-rest-ws/wiki/px
 
 ### bindingTopic
     {
+      "sequence": integer sequence number for loss detection (since ISE 3.1),
       "operation": operation type,
       "binding": binding object
     }
