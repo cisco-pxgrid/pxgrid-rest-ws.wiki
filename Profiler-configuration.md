@@ -30,6 +30,7 @@ This is ISE Profiler configuration
 
 ### profileTopic
     {
+      "sequence": integer sequence number for loss detection (since ISE 3.1),
       "operation": operation type,
       "profile": profile object
     }
